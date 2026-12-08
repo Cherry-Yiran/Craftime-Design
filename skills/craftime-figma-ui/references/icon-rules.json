@@ -18,7 +18,21 @@
     "strokeWidthPx": 1.67,
     "measureAfterFinalSize": true,
     "strokeVariable": "icon/stroke-width",
-    "conversionPolicy": "preserve official silhouette, compare against source, report limitations when faithful conversion is unavailable"
+    "openEndpointCap": "ROUND",
+    "conversionPolicy": "preserve official silhouette, compare against source, report limitations when faithful conversion is unavailable",
+    "strokeWidthPolicy": {
+      "mode": "contextual",
+      "defaultPx": 1.67,
+      "compactMessageActionPx": 1.2,
+      "criteria": [
+        "final-size",
+        "information-hierarchy",
+        "outline-density",
+        "adjacent-text-and-icons"
+      ],
+      "customRequiresReason": true,
+      "customBinding": "role-local-variable-or-explicit-native-stroke"
+    }
   },
   "color": {
     "default": "icon/default",
@@ -38,8 +52,11 @@
     "sourceSha256",
     "nativeVectorReadback",
     "actualVisibleStrokeWidthAtFinalSize",
-    "strokeVariableBinding",
-    "actualSizeScreenshot"
-  ]
+    "effectiveCapsOfAllOpenStrokeEndpoints",
+    "strokeVariableBindingOrExplicitLocalStroke",
+    "actualSizeScreenshot",
+    "contextReasonForNonDefaultStroke"
+  ],
+  "strokeWidthConfirmedOn": "2026-11-10",
+  "openEndpointCapConfirmedOn": "2026-11-10"
 }
-

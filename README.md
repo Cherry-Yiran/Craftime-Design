@@ -2,7 +2,7 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.2**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.10**。
 
 [快速安装](docs/INSTALL.md) · [工具兼容](docs/COMPATIBILITY.md) · [通用入口](CRAFTIME.md) · [更新记录](CHANGELOG.md)
 
@@ -126,11 +126,25 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 
 ### 图标与视觉检查
 
-图标选自 [MingCute](https://www.mingcute.com/)，交付真实可编辑的原生Stroke与路径，**最终使用尺寸下描边1.67px**，绑定 `icon/stroke-width`。常见视觉尺寸为16 / 20 / 24；填充轮廓不等于可调描边。
+图标选自 [MingCute](https://www.mingcute.com/)，交付真实可编辑的原生Stroke与路径，**1.67px 为常规起点，按最终尺寸和用途选线宽**。默认绑定 `icon/stroke-width`，局部线宽保留原生可编辑描边。常见视觉尺寸为16 / 20 / 24；填充轮廓不等于可调描边。
 
-还要比较图标的含义与轮廓，避免“想做、点赞、收藏”等动作混淆；检查实际尺寸截图、留白和主次。具体来源与要求见 [图标规则](skills/craftime-figma-ui/references/icons.md)，四项设计决策见 [设计与交付规则](skills/craftime-figma-ui/references/design-decisions.md)。
+私信菜单与消息快捷条等紧凑操作图标使用约 1.2px，所有开放描边端点必须为圆头。还要比较图标的含义与轮廓，避免“想做、点赞、收藏”等动作混淆，并检查实际尺寸的留白和主次。详见 [图标规则](skills/craftime-figma-ui/references/icons.md)与[设计与交付规则](skills/craftime-figma-ui/references/design-decisions.md)。
 
 正式入口：[颜色](https://www.figma.com/design/03EUC7nSmTdbnEjMOWAQ3U?node-id=1991-4) · [字体](https://www.figma.com/design/03EUC7nSmTdbnEjMOWAQ3U?node-id=1991-296) · [尺寸与布局](https://www.figma.com/design/03EUC7nSmTdbnEjMOWAQ3U?node-id=1991-837) · [图标](https://www.figma.com/design/03EUC7nSmTdbnEjMOWAQ3U?node-id=2540-2)
+
+同一操作控件的文字与配套图标（含箭头）使用同一前景色和不透明度。完整 Web 页面复用用户指定的原生侧栏和完整顶部。[设计工作流](skills/craftime-figma-ui/SKILL.md)
+
+### 插画与图片卡片
+
+- **Craft Buddy 小橙**保留高低四角、偏右的椭圆眼、暖橙短绒和奶油色手脚，按场景设计动作和道具。所有表情、动作及动画中间帧保持闭口，用一条黑色嘴线表达情绪。[小橙 IP 规范与 Figma 参考](skills/craftime-figma-ui/references/craft-buddy-ip.md)
+- **缺省图**按新版 17 项用途映射选择独立原图，保留比例、裁切和透明背景。[缺省图规则](skills/craftime-figma-ui/references/empty-state-assets.md)
+- **图片卡片**逐张核对封面比例、填充、留白和对齐，再看整组截图。[布局自检与模块示例](skills/craftime-figma-ui/references/design-decisions.md#图片卡片布局自检)
+
+### 近期页面约定与源库差异
+
+2026-12-04 的发帖编辑器 Demo 用 `#F2F2F2` 作为浅色控件及菜单项的 Hover 底色。2026-12-07 的移动端首页 Demo 使用常驻七项底栏。两项分别适用于对应的页面方案。[近期模块约定](skills/craftime-figma-ui/references/design-decisions.md#近期模块约定)
+
+2026-12-08 读回发现，Figma 颜色页仍有 `#E7E7E8` 分隔线说明，图标页仍写 Phosphor，Web 表单标签和描边按钮样式分别是 500 和 400。新设计按已确认的 `#F2F2F2` 分隔线、MingCute 和 Web 功能文字 600 执行。[Figma 组件库](https://www.figma.com/design/03EUC7nSmTdbnEjMOWAQ3U?node-id=2173-505)
 
 ## 技能入口
 
@@ -182,6 +196,6 @@ node --test tests/*.test.mjs
 node tests/mcp-integration.mjs
 ```
 
-v0.4.2已通过67项测试与9项本地stdio MCP集成检查，包含按文字用途检查真实字重。各客户端实际加载、安装和实时Figma操作尚未逐一验收。GitHub源码更新与账号插件发布分别维护。
+v0.4.10 通过 74 项测试和 12 项本地 stdio MCP 集成检查，覆盖规范读取、字重、图标及小橙闭口规则的输出。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。

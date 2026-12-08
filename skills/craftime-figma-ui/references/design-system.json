@@ -1106,6 +1106,8 @@
     "machineRule": "icon-rules.json",
     "website": "https://www.mingcute.com/",
     "strokeWidthPx": 1.67,
+    "strokeWidthMode": "contextual-default",
+    "strokeWidthConfirmedOn": "2026-11-10",
     "editableNativeStroke": true,
     "historicalInventoryUnchanged": true,
     "strokeVariableId": "VariableID:2970:2",
@@ -1175,7 +1177,57 @@
     "freshness": {
       "historicalInventoryCapturedOn": "2026-10-11",
       "historicalCoverageScope": "source.fileKey only; not an audit of the foundation library",
-      "latestRuleDates": "Read latestSurfaceRule/latestIconRule separately; index is not a live Figma read."
+      "latestRuleDates": "各项规则的确认日期见对应规范条目。实时样式与变量按任务读取。",
+      "foundationReadback": {
+        "checkedOn": "2026-12-08",
+        "fileKey": "03EUC7nSmTdbnEjMOWAQ3U",
+        "separator": {
+          "nodeId": "2993:6954",
+          "libraryTextHex": "#E7E7E8",
+          "confirmedHex": "#F2F2F2",
+          "confirmedThicknessPx": 1,
+          "localSemanticAliasPresent": false
+        },
+        "icon": {
+          "nodeId": "2540:13",
+          "libraryTextSource": "Phosphor",
+          "confirmedSource": "MingCute",
+          "strokeVariableValuePx": 1.67
+        },
+        "typography": {
+          "nodeId": "1991:296",
+          "webFormLabelWeight": 500,
+          "webOutlineButtonWeight": 400,
+          "confirmedWebFunctionalWeight": 600
+        }
+      }
+    },
+    "emptyStateAssets": {
+      "fileKey": "h2Yu0Mg9J23KCatfp4uBgh",
+      "pageNodeId": "1241:118184",
+      "inventoryNodeId": "1299:284",
+      "url": "https://www.figma.com/design/h2Yu0Mg9J23KCatfp4uBgh?node-id=1241-118184",
+      "updatedOn": "2026-11-03",
+      "usage": "User-confirmed current illustration source; semantic selection and exact reuse per references/empty-state-assets.json. Supersedes old illustrations only, not foundations."
+    },
+    "craftBuddyIP": {
+      "updatedOn": "2026-11-24",
+      "name": "Craft Buddy / 小橙",
+      "portfolio": "Craft-Buddy-IP-视觉作品集.pdf",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fileKey": "h2Yu0Mg9J23KCatfp4uBgh",
+      "nodeId": "1752:56",
+      "url": "https://www.figma.com/design/h2Yu0Mg9J23KCatfp4uBgh?node-id=1752-56",
+      "rulesPath": "skills/craftime-figma-ui/references/craft-buddy-ip.md",
+      "usage": "按四视图保留角色识别特征，保持闭口与单条黑色嘴线，按使用场景生成新动作和道具。既有贴纸作为角色参考，用户指定时复用。",
+      "closedMouthConfirmedOn": "2026-11-30",
+      "mouthRule": "所有表情、动作及动画中间帧保持闭口，嘴部用一条黑色线条表达情绪。"
     }
   },
   "latestLinkTextRule": {
@@ -1271,5 +1323,10 @@
     "historicalMigrationAutomatic": false,
     "referenceSizesAdopted": false,
     "implementation": "semantic role + usage evidence check independent of actual/expected style equality"
+  },
+  "latestEmptyStateRule": {
+    "updatedOn": "2026-11-03",
+    "reference": "empty-state-assets.json",
+    "status": "current source read for 17 mapped illustrations; source library unmodified"
   }
 }

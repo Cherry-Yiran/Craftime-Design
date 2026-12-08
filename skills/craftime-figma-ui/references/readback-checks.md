@@ -30,13 +30,32 @@ MCP 工具 `craftime_check_design({readback})` 与脚本 `scripts/check-design-r
 
 - 每项均需 `id`、`evidence` 和经人工复核的 `screenshot`。缺少证据返回“待验证”；已知值不符返回“有偏差”，即使同时缺少别的证据也保留偏差。
 - `texts`：实时 expected 属性与实际属性逐项比较，不能把旧资产索引当作实时定义。每个混合文字样式段单独成记录，`id` 保持节点 ID，另记 segment 范围；`mixed: true` 不能作为已完成分段。历史稿使用 `migration: historical` 并记录 `historicalSource`，不自动迁移字体。中文使用 Figma 实际具体字体与对应定义比较，不能把浏览器 system-ui 写成 Figma 字体。
-- `icons`：提供 `officialSource`（MingCute 官网）、`iconName`、`assetRevision`。actual 记录 `finalWidth/finalHeight` 及 `paths`，每条包含 `type: VECTOR`、`editable`、`vectorPathsCount`、真实 `strokes`、最终尺寸下的 `effectiveStrokeWeightPx`、`strokeVariableId` 和 `strokeVariableName`。填充轮廓即使写有 strokeWeight=1.67 也不能通过。来源和保形需另外核对原图与最终截图；本工具不自动做图像比对。
+- `icons`：提供 `officialSource`（MingCute 官网）、`iconName`、`assetRevision`。actual 记录 `finalWidth/finalHeight` 及 `paths`，每条包含 `type: VECTOR`、`editable`、`vectorPathsCount`、真实 `strokes`、最终尺寸下的 `effectiveStrokeWeightPx`、`strokeVariableId` 和 `strokeVariableName`。常规起点为 1.67px。按场景调整时提供 `expected.strokeWidthPx` 和 `expected.strokeWidthReason`，并用 `expected.strokeVariableName` 指定局部变量名，或显式填 `null` 记录局部原生 Stroke。局部原生 Stroke 的实际变量名称和 ID 均填 `null`。填充轮廓需按真实 Stroke 核对。来源和保形需另外核对原图与最终截图；本工具不自动做图像比对。
+- 图标的每条可见描边提交 `actual.paths[].openEndpointCaps`，从 Figma 矢量网络逐个读回开放端点的有效值，优先采用端点的局部覆盖。只含闭合轮廓的描边明确提交 `[]`，未知端点用 `null` 表示。开放端点只接受 `ROUND`，缺失证据为待验证。实心圆点没有开放描边端点。紧凑消息操作用 `usage.kind: "compactMessageAction"`，未另指定时按 1.2px 检查。
 - `instances`：actual / expected 含 `mainComponentKey`、`sourceFileKey`、`platform`、`state`；actual 还需 `type: INSTANCE`、`mainComponentId`，expected 需实时 `source`。跨文件使用 key 核对身份，导入后的本地 ID 不必等于来源 ID。变体内容覆盖仍需现场检查。
 - `protectedRegions`：`region` 为 `navigation/header`，来源使用指定精确文件与节点；`before/after` 均提供 `structure/layout/style/text/bindings/reactions/ancestorEffects` 的递归快照。快照覆盖后代、变量解析与受影响父级，不只截取根节点。beforeScreenshot 与 screenshot 都需真实截图与复核。数组顺序保留，对象键顺序无关；不同快照表示偏差，不以最终截图替代基线。
 - 例外保持单独记录，用户授权来源必须可追溯；不要篡改 expected 值让不符项通过。完整新页面设置 `scope.fullPage: true` 并覆盖 navigation 和 header；既有局部修改也须核对可能受父级或共享定义影响的固定区域。排除项不是通过项。
 
 输出仅为所提供记录的检查结果。范围完整性、来源真实性、视觉判断和 Present 交互仍由实际检查负责。
 
+## 控件图文前景色
+
+范围包含同时有主文案和配套图标的控件时，将 `scope.categories.controlForegrounds.inScope` 设为 `true`，按控件、状态分别记录。范围内无此类控件时显式排除并提供理由。兼容旧调用的省略行为不代表已覆盖此项。只把同一操作的配套图标配对，独立操作、徽标和装饰按各自语义核对。
+
+```json
+{
+  "id": "控件节点 ID",
+  "state": "default",
+  "evidence": {"fileKey": "实际文件", "nodeId": "控件节点 ID", "readAt": "ISO date"},
+  "screenshot": {"reference": "实际截图", "reviewed": true},
+  "actual": {
+    "label": {"nodeId": "文字节点 ID", "hex": "#0C1014", "opacity": 1},
+    "iconPaints": [{"nodeId": "箭头矢量节点 ID", "hex": "#0C1014", "opacity": 1}]
+  }
+}
+```
+
+使用当前模式、当前变体与覆盖值解析后的实色 HEX。有效不透明度包含可见填充／描边、节点及影响该节点的父级不透明度，以 0–1 记录。将所有可见的图标前景填充或描边逐条录入，无法解析时标为待验证。检查器按文字值比较每条前景的 HEX 和有效不透明度。变量名称相同、截图看似接近都不能替代实际读回。
 
 ## 语义字重检查 · 2026-11-02
 

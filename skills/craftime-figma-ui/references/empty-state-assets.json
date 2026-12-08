@@ -1,0 +1,749 @@
+{
+  "updatedOn": "2026-11-03",
+  "status": "user-confirmed-source-update",
+  "source": {
+    "fileKey": "h2Yu0Mg9J23KCatfp4uBgh",
+    "pageNodeId": "1241:118184",
+    "inventoryNodeId": "1299:284",
+    "url": "https://www.figma.com/design/h2Yu0Mg9J23KCatfp4uBgh?node-id=1241-118184"
+  },
+  "scope": "Empty-state illustrations and unavailable-content placeholders only. Supersedes old illustration candidates on 03EUC7nSmTdbnEjMOWAQ3U/878:2057; does not replace foundation rules.",
+  "rules": [
+    "Read current source and select by meaning; never use first same-named old illustration.",
+    "Reuse exact native source art; preserve image crop, transparency and aspect ratio. Never import checkerboard preview cards, labels, or screenshots of complete UI.",
+    "Artwork is raster image material in current Figma source; do not claim editable vectors or published reusable components.",
+    "Prefer existing target dimensions, copy, font, gap, and placement on local replacements. Source 200x200 preview does not prescribe global display size.",
+    "Cross-file imageHash is not a transfer API. Export the isolated discrete artwork and upload it, or use an actual published component when verified.",
+    "No mass migration of historical pages or protected chrome. No automatic source-library publication."
+  ],
+  "assets": [
+    {
+      "name": "通用无数据",
+      "sourceFilename": "no-data.svg",
+      "usage": "Feed 空列表；Craft 项目与 Journal 列表无数据",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:293",
+      "artNodeId": "1302:297",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.10986661165952682
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.15093518793582916
+          ]
+        ],
+        "imageHash": "0387f187cba5240d625038716d5a00caab5d33d7"
+      }
+    },
+    {
+      "name": "暂无关注内容",
+      "sourceFilename": "no-follow.svg",
+      "usage": "Feed 关注页没有关注内容",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:304",
+      "artNodeId": "1302:308",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.8677685856819153,
+            0,
+            0.07884297519922256
+          ],
+          [
+            0,
+            1.042991042137146,
+            -0.005761284381151199
+          ]
+        ],
+        "imageHash": "4665b26da9880cefff227a4882facdbf7f872859"
+      }
+    },
+    {
+      "name": "加载失败",
+      "sourceFilename": "failed.svg",
+      "usage": "Feed 请求失败，配合重试按钮",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:315",
+      "artNodeId": "1302:319",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.6868928670883179,
+            0,
+            0.19881832599639893
+          ],
+          [
+            0,
+            0.6868928670883179,
+            0.18047702312469482
+          ]
+        ],
+        "imageHash": "0e10198c6e1f0b59d3b80a97230da7bf21ec5d33"
+      }
+    },
+    {
+      "name": "历史记录加载失败",
+      "sourceFilename": "history-fail.svg",
+      "usage": "浏览历史加载异常",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:326",
+      "artNodeId": "1302:330",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.6868928670883179,
+            0,
+            0.19881832599639893
+          ],
+          [
+            0,
+            0.6868928670883179,
+            0.18047702312469482
+          ]
+        ],
+        "imageHash": "0e10198c6e1f0b59d3b80a97230da7bf21ec5d33"
+      }
+    },
+    {
+      "name": "历史记录为空",
+      "sourceFilename": "history-no-per.svg",
+      "usage": "浏览记录为空；文件名含 no-per",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:338",
+      "artNodeId": "1302:342",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.10986661165952682
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.15093518793582916
+          ]
+        ],
+        "imageHash": "0387f187cba5240d625038716d5a00caab5d33d7"
+      }
+    },
+    {
+      "name": "收藏内容为空",
+      "sourceFilename": "collect-empty.svg",
+      "usage": "收藏空状态；关注及收藏列表",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:349",
+      "artNodeId": "1302:353",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.10986661165952682
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.15093518793582916
+          ]
+        ],
+        "imageHash": "0387f187cba5240d625038716d5a00caab5d33d7"
+      }
+    },
+    {
+      "name": "IM 空会话",
+      "sourceFilename": "im-empty.svg",
+      "usage": "IM 会话列表／UIKit 没有会话",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:360",
+      "artNodeId": "1302:364",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.8237277269363403,
+            0,
+            0.1204327940940857
+          ],
+          [
+            0,
+            0.8237277269363403,
+            0.08893359452486038
+          ]
+        ],
+        "imageHash": "443359545738f7bde6fb20a61fee73f2386acef3"
+      }
+    },
+    {
+      "name": "IM 搜索无结果",
+      "sourceFilename": "im-search-empty.svg",
+      "usage": "IM 联系人选择／搜索；IM 历史搜索",
+      "sourceCodePath": "packages/ui/icons",
+      "cardNodeId": "1302:371",
+      "artNodeId": "1302:375",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.8677685856819153,
+            0,
+            0.07884297519922256
+          ],
+          [
+            0,
+            1.042991042137146,
+            -0.005761284381151199
+          ]
+        ],
+        "imageHash": "4665b26da9880cefff227a4882facdbf7f872859"
+      }
+    },
+    {
+      "name": "暂无已发布内容",
+      "sourceFilename": "profile-empty-published.svg",
+      "usage": "个人内容与动态：已发布列表为空",
+      "sourceCodePath": "apps/web/public/images/profile",
+      "cardNodeId": "1302:383",
+      "artNodeId": "1302:387",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.10986661165952682
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.15093518793582916
+          ]
+        ],
+        "imageHash": "0387f187cba5240d625038716d5a00caab5d33d7"
+      }
+    },
+    {
+      "name": "暂无草稿",
+      "sourceFilename": "profile-empty-drafts.svg",
+      "usage": "草稿列表；部分进入式弹窗／评论空态复用",
+      "sourceCodePath": "apps/web/public/images/profile",
+      "cardNodeId": "1302:394",
+      "artNodeId": "1302:398",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.10986661165952682
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.15093518793582916
+          ]
+        ],
+        "imageHash": "0387f187cba5240d625038716d5a00caab5d33d7"
+      }
+    },
+    {
+      "name": "暂无定时内容",
+      "sourceFilename": "profile-empty-scheduled.svg",
+      "usage": "个人内容与动态：定时列表为空",
+      "sourceCodePath": "apps/web/public/images/profile",
+      "cardNodeId": "1302:405",
+      "artNodeId": "1302:409",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.8327895998954773,
+            0,
+            0.09835798293352127
+          ],
+          [
+            0,
+            0.8327895998954773,
+            0.08360519260168076
+          ]
+        ],
+        "imageHash": "e45c0ba4517fab6ef7b778bec3c31dfa96da18a9"
+      }
+    },
+    {
+      "name": "暂无审核拒绝内容",
+      "sourceFilename": "profile-empty-rejected.svg",
+      "usage": "个人内容与动态：审核拒绝列表为空",
+      "sourceCodePath": "apps/web/public/images/profile",
+      "cardNodeId": "1302:416",
+      "artNodeId": "1302:420",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.6660504341125488,
+            0,
+            0.18730969727039337
+          ],
+          [
+            0,
+            0.6660504341125488,
+            0.1833224594593048
+          ]
+        ],
+        "imageHash": "6d15159fbb88923f1590d8994f3e065dac7f9873"
+      }
+    },
+    {
+      "name": "个人内容通用空态",
+      "sourceFilename": "profile-empty-content.svg",
+      "usage": "ProfileListEmptyState；个人内容、收藏等复用",
+      "sourceCodePath": "apps/web/public/images/profile",
+      "cardNodeId": "1302:428",
+      "artNodeId": "1302:432",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.10986661165952682
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.15093518793582916
+          ]
+        ],
+        "imageHash": "0387f187cba5240d625038716d5a00caab5d33d7"
+      }
+    },
+    {
+      "name": "个人主页访问受限",
+      "sourceFilename": "profile-restricted-empty.svg",
+      "usage": "ProfileRestrictedState；主页访问受限",
+      "sourceCodePath": "apps/web/public/images/profile",
+      "cardNodeId": "1302:439",
+      "artNodeId": "1302:443",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.13219515979290009
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.133391335606575
+          ]
+        ],
+        "imageHash": "e3d2720e950cd7ba0f361f90b010f386275e19a3"
+      }
+    },
+    {
+      "name": "Journal 时间线为空",
+      "sourceFilename": "journal-timeline-empty.svg",
+      "usage": "Journal 详情页的时间线记录",
+      "sourceCodePath": "apps/web/public/images/craft",
+      "cardNodeId": "1302:450",
+      "artNodeId": "1302:454",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.8228214979171753,
+            0,
+            0.09975351393222809
+          ],
+          [
+            0,
+            0.8228214979171753,
+            0.09138031303882599
+          ]
+        ],
+        "imageHash": "723e9729e0ea6b42aba483cb2024059a211a4362"
+      }
+    },
+    {
+      "name": "关联内容不可用",
+      "sourceFilename": "unable.png",
+      "usage": "Feed 关联分享 / 项目不可用占位",
+      "sourceCodePath": "apps/web/public/images/content",
+      "cardNodeId": "1302:464",
+      "artNodeId": "1302:468",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.7738872170448303,
+            0,
+            0.13219515979290009
+          ],
+          [
+            0,
+            0.7738872170448303,
+            0.133391335606575
+          ]
+        ],
+        "imageHash": "e3d2720e950cd7ba0f361f90b010f386275e19a3"
+      }
+    },
+    {
+      "name": "Journal 内容失效",
+      "sourceFilename": "journal-content-expired.png",
+      "usage": "Craft 收藏中的失效项占位",
+      "sourceCodePath": "apps/web/public/images/craft",
+      "cardNodeId": "1302:475",
+      "artNodeId": "1302:479",
+      "nativeSize": {
+        "width": 200,
+        "height": 200
+      },
+      "paint": {
+        "type": "IMAGE",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "scaleMode": "CROP",
+        "scalingFactor": 1,
+        "filters": {
+          "exposure": 0,
+          "contrast": 0,
+          "saturation": 0,
+          "temperature": 0,
+          "tint": 0,
+          "highlights": 0,
+          "shadows": 0
+        },
+        "imageTransform": [
+          [
+            0.6660504341125488,
+            0,
+            0.18730969727039337
+          ],
+          [
+            0,
+            0.6660504341125488,
+            0.1833224594593048
+          ]
+        ],
+        "imageHash": "6d15159fbb88923f1590d8994f3e065dac7f9873"
+      }
+    }
+  ],
+  "confirmedApplications": [
+    {
+      "fileKey": "6pKgZy4zS2ID7eeUesmbCV",
+      "targetNodeId": "260:9698",
+      "artNodeId": "1302:364",
+      "semanticRole": "notification-empty",
+      "size": 144,
+      "note": "This user-authorized notification example reuses the new no-conversation artwork. It does not replace all content empty states with chat artwork."
+    }
+  ],
+  "coverage": {
+    "mappedAssets": 17,
+    "note": "17 corresponding cards read, not the historical header totals. Other source images including 404 not inventoried; no deletion inferred."
+  }
+}
