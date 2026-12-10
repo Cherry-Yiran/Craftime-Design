@@ -2,7 +2,7 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.10**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.11**。
 
 [快速安装](docs/INSTALL.md) · [工具兼容](docs/COMPATIBILITY.md) · [通用入口](CRAFTIME.md) · [更新记录](CHANGELOG.md)
 
@@ -196,6 +196,6 @@ node --test tests/*.test.mjs
 node tests/mcp-integration.mjs
 ```
 
-v0.4.10 通过 74 项测试和 12 项本地 stdio MCP 集成检查，覆盖规范读取、字重、图标及小橙闭口规则的输出。各客户端的实际加载与 Figma 操作仍按使用环境复核。
+v0.4.11 通过 74 项测试和 12 项本地 stdio MCP 集成检查，覆盖规范读取、字重、图标、小橙闭口规则及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。

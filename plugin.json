@@ -4,7 +4,15 @@
     "email": "akazaakari950718@gmail.com",
     "name": "黑芝麻"
   },
-  "description": "让 Codex 按 Craftime UI 实时规范设计、检查 Figma 页面，并维护规范索引。",
+  "description": "按 Craftime UI 实时规范设计、检查 Figma 页面，并维护规范索引。",
+  "displayName": "Craftime Design",
+  "logo": "assets/craftime-logo.svg",
+  "repository": "https://github.com/Cherry-Yiran/Craftime-Design",
+  "suggestedPrompts": [
+    "使用 craftime-figma-ui，按规范在指定 Figma 文件里设计或优化页面。",
+    "使用 craftime-review，只读检查这个 Figma 画板是否符合规范。",
+    "使用 craftime-refresh，读取最新规范并报告资产索引的变化。"
+  ],
   "extensions": {
     "com.openai": {
       "apps": "./.app.json",
@@ -36,5 +44,5 @@
     "design-system"
   ],
   "name": "craftime-design",
-  "version": "0.4.10"
+  "version": "0.4.11"
 }

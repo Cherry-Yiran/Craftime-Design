@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.4.11 · 2026-12-10
+
+- 收录通用配色与文字排版原则参考文档（`color-principles.md`、`typography-principles.md`），系统沉淀饱和度克制、60-30-10、色阶与语义命名、完整交互态、WCAG 4.5:1 对比度、非纯色提示、行高/行宽、等宽数字（Tabular figures）与视觉对齐等实践，并挂载至设计与评审流程，同时明确不覆盖 Craftime 已确认的 Figma 实时色值与 Text Style。
+- 纳入 2026-12-09 确认的禁用冗余文档装饰规则：禁止 `ON THIS PAGE` 大写侧栏标题、橙点眉标与 `View original` 外链、大圆角配单侧 `border-left` 及目录选中项左侧橙色竖条。
+- 优化 `craftime-figma-ui`、`color-semantics.md` 与 `design-decisions.md` 结构，新增当前核心裁决速查表，补充 macOS Antigravity 内置 Node 运行时说明与 `plugin.json` 展示元数据。
+
 ## 0.4.10 · 2026-12-08
 
 - 纳入 11 月 30 日确认的小橙闭口规则。静态表情、动作与每个动画中间帧都用单条黑色嘴线表达情绪，设计和评审时逐帧核对动效。
