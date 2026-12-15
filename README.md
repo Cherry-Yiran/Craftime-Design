@@ -2,7 +2,7 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.11**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.12**。
 
 [快速安装](docs/INSTALL.md) · [工具兼容](docs/COMPATIBILITY.md) · [通用入口](CRAFTIME.md) · [更新记录](CHANGELOG.md)
 
@@ -94,6 +94,10 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 **功能文字先按用途选样式，未选中或灰色状态也保持600。** 昵称、正文、评论及内容小标签默认400；内容小标签不包括可点击筛选和Tab。时间、输入内容及辅助说明可用400；不用Light300，不自动覆盖用户已有加粗或历史稿。实际检查读取fontWeight和可变轴wght，不能只看字体菜单写Regular。功能文字400/500会报告偏差，缺用途证据为待验证。详细规则见 [Web字重按用途选择](skills/craftime-figma-ui/references/typography-roles.md)。
 
 页面标题规格不机械套给所有局部标题；不靠缩字号、压行高解决内容溢出。中文、Mobile及历史组件的角色与迁移范围分别核对。字体流程见 [设计工作流](skills/craftime-figma-ui/SKILL.md) 和 [原生文字写回](skills/craftime-figma-ui/references/font-writeback.md)。
+
+### 配色与排版自检
+
+设计与评审共用[配色设计原则](skills/craftime-figma-ui/references/color-principles.md)和[排版设计原则](skills/craftime-figma-ui/references/typography-principles.md)。检查色彩层次、状态区分、正文对比度、实际换行、数字列和视觉对齐。具体色值和文字角色按 [Craftime 颜色语义](skills/craftime-figma-ui/references/color-semantics.md)与[字重用途](skills/craftime-figma-ui/references/typography-roles.md)选用。
 
 ### 按钮与控件
 
@@ -194,10 +198,18 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 
 ```sh
 node scripts/build-panel.mjs
+node scripts/check-spec-sync.mjs
 node --test tests/*.test.mjs
 node tests/mcp-integration.mjs
 ```
 
-v0.4.11 通过 85 项单元测试和 15 项本地 stdio MCP 集成检查，覆盖规范读取、字重、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
+### 账号插件与 GitHub 同步发布
+
+1. 先读取账号插件当前发布包和 GitHub 最新 `main`。比较两边改动，合并到同一份规范源码。保留各端元数据、连接与权限，五张私有参考图仅留在账号插件。
+2. 更新版本并构建面板后，在合并好的源码中运行一次 `node scripts/check-spec-sync.mjs --write`。两端使用同一个 `spec-lock.json`，其中记录所有技能、规范文档、机器规则、检查脚本、`CRAFTIME.md` 和 MCP 服务的 SHA-256。已发布版本的规则变化须升版。
+3. 分别在两个完整候选包中运行上方测试。从其中一端执行 `node scripts/check-spec-sync.mjs /path/to/other-package`。缺失、新增、内容不同或版本不符时先解决差异，禁止分别生成清单来掩盖不同。
+4. 发布后重新读取账号插件和 GitHub 提交，按相同清单逐项比对，并单独确认当前宿主返回的版本与工作流。比对失败时记录未同步的文件及发布状态。
+
+v0.4.12 通过 88 项单元测试和 16 项本地 stdio MCP 集成检查，覆盖配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。

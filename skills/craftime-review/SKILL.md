@@ -11,9 +11,10 @@ description: 检查 Craftime Figma 设计稿时，先显示规范启用状态，
 
 先读 [基础设计规则](../craftime-figma-ui/SKILL.md)，再按本次平台、语言和目标画板执行检查。评审默认只读；用户要求修复时，仅修改其授权范围。
 
+- 配色占比、英文行宽用于视觉自检。依据已确认的组件和平台状态判断偏差。触屏操作不依赖 Hover，按钮不新增 Pressed。
 - 有按钮和选择控件时先读取[组件选用](../craftime-figma-ui/references/component-usage.md)与[机器规则](../craftime-figma-ui/references/component-usage.json)。按实际结果区分提交、暂选、追加、查看。分开核对页面、弹窗、浮层的同组主操作数量和次按钮背景。区分普通菜单、独立选择标记及发帖特例。按[读回契约](../craftime-figma-ui/references/readback-checks.md#组件使用)提交 componentUsage，说明适用范围与依据。未声明记录不算已查。没有来源的例外或不支持的组合标待验证。
 
-- 读取[字重用途规则](../craftime-figma-ui/references/typography-roles.md)与机器JSON，当前Web功能角色默认600，内容角色可400。必须核对真实数值与wght；分类、Tab、按钮不能因套用400正文样式且属性一致而报通过。未选中态不降低字重，小内容标签与可点击筛选分开；用户最新手改优先，旧稿不批量迁移。排版行高、宽屏行宽限制（45–75 字符）、价格/数据列等宽数字（Tabular figures）、标题寡字、正文对比度（≥ 4.5:1）与视觉对齐同步对照[排版基础与 25 项术语原则](../craftime-figma-ui/references/typography-principles.md)（不覆盖 Craftime 既有 Text Style）。
+- 读取[字重用途规则](../craftime-figma-ui/references/typography-roles.md)与机器JSON，当前Web功能角色默认600，内容角色可400。必须核对真实数值与wght；分类、Tab、按钮不能因套用400正文样式且属性一致而报通过。未选中态不降低字重，小内容标签与可点击筛选分开；用户最新手改优先，旧稿不批量迁移。排版行高、宽屏英文正文建议行宽（45–75 字符）、价格/数据列等宽数字（Tabular figures）、标题寡字、正文对比度（≥ 4.5:1）与视觉对齐同步对照[排版基础与 25 项术语原则](../craftime-figma-ui/references/typography-principles.md)（不覆盖 Craftime 既有 Text Style）。
 - 读取对应实时样式、变量、组件定义，核对目标子树。文字检查真实属性与样式引用；混合样式逐段检查。组件检查关联、来源平台与状态，不能只凭层名。
 - 必须读取 [颜色用途与检查](../craftime-figma-ui/references/color-semantics.md)，将实际用途与变量语义分开核对。本次范围内的普通分隔线不能因为绑定 `border/subtle` 就判为通过；逐项读取实际模式的别名链、HEX、不透明度和厚度，执行检查脚本或等效逻辑，并报告输出。普通分隔线按2026-11-02用户最新确认使用1px、`#F2F2F2`、100%不透明，目标内可用本地`separator/default`；基础`中性/50`、骨架与禁用表面不变；明确组件特例与用户例外按来源单独报告。配色层级、可点击色专一性、完整交互态、正文对比度（≥ 4.5:1）、非纯色错误/图表提示及灰度/语境观感同步对照 [配色设计原则](../craftime-figma-ui/references/color-principles.md)（不覆盖 Craftime 既有色值规范）。
 - 通知模块检查未读点、数量徽标是否沿用原稿#FF2442；数字徽标为红底白字，不接受品牌橙色或Demo强调色替代。区分结构/流程参考与视觉依据；当前页选中指示线的红色不推广成全产品规则。

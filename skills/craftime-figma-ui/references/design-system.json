@@ -1225,6 +1225,11 @@
       "nodeId": "1752:56",
       "url": "https://www.figma.com/design/h2Yu0Mg9J23KCatfp4uBgh?node-id=1752-56",
       "rulesPath": "skills/craftime-figma-ui/references/craft-buddy-ip.md",
+      "referenceImagesOptional": true,
+      "referenceImages": [
+        "skills/craftime-figma-ui/references/craft-buddy-ip/character-turnaround.png",
+        "skills/craftime-figma-ui/references/craft-buddy-ip/action-studies.png"
+      ],
       "usage": "按四视图保留角色识别特征，保持闭口与单条黑色嘴线，按使用场景生成新动作和道具。既有贴纸作为角色参考，用户指定时复用。",
       "closedMouthConfirmedOn": "2026-11-30",
       "mouthRule": "所有表情、动作及动画中间帧保持闭口，嘴部用一条黑色线条表达情绪。"

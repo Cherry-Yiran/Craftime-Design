@@ -2,6 +2,8 @@
 
 依据用户提供的《Craft Buddy IP 视觉作品集》角色档案、设计过程、角色四视图、表情与动作（第 2–6 页）。四视图、动作和原始角色素材可从 [Craftime UI 的 IP 物料](https://www.figma.com/design/h2Yu0Mg9J23KCatfp4uBgh?node-id=1752-56) 查阅，访问采用原文件权限。作品集把“小橙”列为暂定昵称，角色造型可作为基准，名称与周边方案不因入库而确认。
 
+账号插件可优先读本目录下的 `craft-buddy-ip/character-turnaround.png` 和 `craft-buddy-ip/action-studies.png`。索引中的 `referenceImages` 为可选附件。未附图片时使用上方有权限的来源，无法读取时标明缺少参考图。
+
 ## 固定识别特征
 
 - 轮廓源自 Craftime 标志的四角。正面是紧凑、抱枕般柔软的高低四角，图像右上角略高、左右微微收腰。以坐姿正面和 45° 定稿锁定体量；站立、跑动、踮脚与跳跃可以变换重心和姿势。

@@ -2,6 +2,8 @@
 
 用户于 2026-11-09 指定 [Craftime 1.1.4 毛毡参考](https://www.figma.com/design/RFpf6Kksqu6SFsnjxjIn5l/Craftime-1.1.4?node-id=98-8541)。用户说「毛毡风格」「毡艺风格」或「felt style」时，优先以这三枚参考为准。
 
+账号插件的 `felt-style/` 目录按下表顺序提供 `felt-bubbles.png`、`felt-star.png` 和 `felt-heart.png`。未附图片时按下表查找有权限的原图。
+
 | 素材 | 原始 Figma 图层 |
 | --- | --- |
 | 蓝色双气泡 | [3355:33381](https://www.figma.com/design/RFpf6Kksqu6SFsnjxjIn5l/Craftime-1.1.4?node-id=3355-33381) |

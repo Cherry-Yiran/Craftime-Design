@@ -60,7 +60,7 @@
     - 按固定倍率生成的一组协调字号，而非随手拍脑袋定尺寸。
     - **示例**：以 `16px` 为基准、倍率 `1.25×`（Major Third），得到 `16 / 20 / 25 / 31 / 39 / 49px`。
 14. **字重（Weight）**
-    - 从 Thin 到 Black 的笔画粗细。大多数项目只需要 **2–3 个字重**：正文 Regular（`400`）、标签/控件 Medium 或 SemiBold（Craftime 统一 **`600`**）、标题 Bold（`700`）。
+    - 从 Thin 到 Black 的笔画粗细。大多数项目只需要 **2–3 个字重**：正文 Regular（`400`）、Web 功能标签和控件 SemiBold（**`600`**），小内容标签通常为 **`400`**、标题 Bold（`700`）。
 15. **视觉层级（Hierarchy）**
     - 通过**字号、字重、颜色、留白**控制阅读顺序，并用**尽可能少的手段**建立层级（通常加大字号本身就足够，不必同时叠加多种强修饰）。
 16. **文字对比度（Contrast）**
@@ -109,7 +109,7 @@
 1. **一个字体家族，使用 2–3 个字重**（One family, two or three weights；Craftime Web 为 `400 / 600 / 700`）
 2. **正文阅读字号 ≥ `16px`**（Body text at 16px or more；已有 Craftime 正式 Text Style 时以规范为准）
 3. **正文行高 `1.4–1.6×`，大标题 `1.1–1.2×`**（Line height 1.4–1.6× for paragraphs）
-4. **控制每行 `45–75` 字符，宽屏限制最大行宽**（45–75 characters per line）
+4. **英文正文建议每行 `45–75` 字符，中文按实际字形和换行判断**（45–75 characters per line）
 5. **从固定字号标尺选字号，不随意猜测**（Sizes from a type scale）
 6. **仅对全大写短标签加字距（`+5%–10%`），其余保持默认 `0%`**（Extra tracking on all caps only）
 7. **正文对比度至少 `4.5:1`**（Contrast of 4.5:1 or more）

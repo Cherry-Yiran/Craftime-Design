@@ -38,6 +38,11 @@ try{
  const match=await request('tools/call',{name:'craftime_check_design',arguments:{readback:foregrounds}});
  assert.equal(match.structuredContent.status,'通过');
  checks.push('control foreground rule exposed and mismatched arrow rejected over MCP');
+ for (const file of ['color-principles.md','typography-principles.md']) {
+  assert.ok(rules.structuredContent.workflow.includes('(references/'+file+')'));
+  assert.ok((await readFile(new URL('skills/craftime-figma-ui/references/'+file, root), 'utf8')).includes('不覆盖'));
+ }
+ checks.push('color and typography guidance is linked by the live workflow and present in the package');
  assert.match(rules.structuredContent.workflow,/componentUsage/);
  assert.match(rules.structuredContent.workflow,/同一可见操作组最多一个主操作/);
  checks.push('component usage guidance delivered in the actual workflow');
