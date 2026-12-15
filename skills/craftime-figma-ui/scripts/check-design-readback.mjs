@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { checkNestedCorner } from './check-nested-corners.mjs';
 import { createUsageCheck } from './check-component-usage.mjs';
 import { checkTypographyRecords } from './check-typography.mjs';
 
@@ -11,7 +12,7 @@ function canonical(value) {
   if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
   return value;
 }
-const categories = ['texts', 'icons', 'instances', 'protectedRegions', 'controlForegrounds', 'componentUsage'];
+const categories = ['texts', 'icons', 'instances', 'protectedRegions', 'controlForegrounds', 'componentUsage', 'nestedCorners'];
 const protectedIds = {navigation: '1336:145424', header: '1336:144845'};
 const snapshotFields = ['structure', 'layout', 'style', 'text', 'bindings', 'reactions', 'ancestorEffects'];
 
@@ -45,7 +46,7 @@ export function checkDesignReadback(input) {
   for (const category of categories) {
     const applicability = input.scope?.categories?.[category];
     // Older reports predate this evidence category and keep their original scope.
-    if (['controlForegrounds', 'componentUsage'].includes(category) && applicability === undefined && input[category] === undefined) continue;
+    if (['controlForegrounds', 'componentUsage', 'nestedCorners'].includes(category) && applicability === undefined && input[category] === undefined) continue;
     if (applicability?.inScope === false && present(applicability.reason)) {
       if (Array.isArray(input[category]) && input[category].length) mismatch(null, `${category}.scope`, 'records supplied for excluded category', 'no records');
       excluded.push({category, reason: applicability.reason}); continue;
@@ -60,6 +61,7 @@ export function checkDesignReadback(input) {
       evidence(item);
       const actual = item.actual ?? {}, expected = item.expected ?? {};
       if (category === 'componentUsage') checkUsage(item);
+      if (category === 'nestedCorners') checkNestedCorner(item, {missing, mismatch, definition});
       if (category === 'controlForegrounds') {
         if (!present(item.state)) missing(id, 'controlForegrounds.state');
         const label = actual.label;

@@ -2,7 +2,9 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.12**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、样式优化、设计评审和定稿同步。当前版本 **v0.4.13**。
+
+[嵌套圆角](skills/craftime-figma-ui/references/nested-corners.md)沿用 R8 / R12 / R16，按实际内缩计算连续轮廓。可用 [nestedCorners 记录](skills/craftime-figma-ui/references/readback-checks.md#嵌套圆角)核对描边、间距、圆心偏移和组件例外。
 
 [快速安装](docs/INSTALL.md) · [工具兼容](docs/COMPATIBILITY.md) · [通用入口](CRAFTIME.md) · [更新记录](CHANGELOG.md)
 
@@ -210,6 +212,6 @@ node tests/mcp-integration.mjs
 3. 分别在两个完整候选包中运行上方测试。从其中一端执行 `node scripts/check-spec-sync.mjs /path/to/other-package`。缺失、新增、内容不同或版本不符时先解决差异，禁止分别生成清单来掩盖不同。
 4. 发布后重新读取账号插件和 GitHub 提交，按相同清单逐项比对，并单独确认当前宿主返回的版本与工作流。比对失败时记录未同步的文件及发布状态。
 
-v0.4.12 通过 88 项单元测试和 16 项本地 stdio MCP 集成检查，覆盖配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
+v0.4.13 通过 96 项单元测试和 18 项本地 stdio MCP 集成检查，覆盖嵌套圆角、配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。

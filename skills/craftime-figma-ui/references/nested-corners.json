@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "source": "Craftime 嵌套圆角，2026-12-15；单位 px。局部派生值仅用于相关转角。",
+  "base": {"smallSurface": 8, "control": 12, "largeSurface": 16, "capsuleHeightRatio": 0.5},
+  "corners": ["topLeft", "topRight", "bottomLeft", "bottomRight"],
+  "relationships": ["continuous", "independent", "capsule", "avatar"],
+  "bases": ["outerEdge", "padding"],
+  "closeInsetRatio": 0.5,
+  "examples": [
+    {"outerRadius":16, "inset":2, "mode":"concentric", "innerRadius":14},
+    {"outerRadius":16, "inset":4, "mode":"concentric", "innerRadius":12},
+    {"outerRadius":16, "inset":6, "mode":"concentric", "innerRadius":10},
+    {"outerRadius":16, "inset":8, "mode":"concentric", "innerRadius":8},
+    {"outerRadius":16, "inset":12, "mode":"review", "innerRadius":4},
+    {"outerRadius":16, "inset":16, "mode":"component"}
+  ]
+}

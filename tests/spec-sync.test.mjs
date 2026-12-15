@@ -13,7 +13,7 @@ const read = file => readFileSync(join(root, file), 'utf8');
 
 test('shared skill inventory, release metadata and panel match the lock', () => {
   const {files} = verify(root);
-  for (const file of ['color-semantics.json', 'typography-roles.json', 'component-usage.json']) {
+  for (const file of ['color-semantics.json', 'typography-roles.json', 'component-usage.json', 'nested-corners.json']) {
     assert.ok(files[refs + file]);
   }
   assert.ok(!Object.keys(files).some(path => path.endsWith('.png')));

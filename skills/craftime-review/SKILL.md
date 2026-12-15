@@ -12,6 +12,7 @@ description: 检查 Craftime Figma 设计稿时，先显示规范启用状态，
 先读 [基础设计规则](../craftime-figma-ui/SKILL.md)，再按本次平台、语言和目标画板执行检查。评审默认只读；用户要求修复时，仅修改其授权范围。
 
 - 配色占比、英文行宽用于视觉自检。依据已确认的组件和平台状态判断偏差。触屏操作不依赖 Hover，按钮不新增 Pressed。
+- 嵌套表面先核对[嵌套圆角](../craftime-figma-ui/references/nested-corners.md)与[机器规则](../craftime-figma-ui/references/nested-corners.json)。按[读回契约](../craftime-figma-ui/references/readback-checks.md#嵌套圆角)提交 nestedCorners，逐角确认描边基准、两侧内缩和圆心偏移，复核截图。非连续轮廓按组件来源检查。未提交记录不算已查。
 - 有按钮和选择控件时先读取[组件选用](../craftime-figma-ui/references/component-usage.md)与[机器规则](../craftime-figma-ui/references/component-usage.json)。按实际结果区分提交、暂选、追加、查看。分开核对页面、弹窗、浮层的同组主操作数量和次按钮背景。区分普通菜单、独立选择标记及发帖特例。按[读回契约](../craftime-figma-ui/references/readback-checks.md#组件使用)提交 componentUsage，说明适用范围与依据。未声明记录不算已查。没有来源的例外或不支持的组合标待验证。
 
 - 读取[字重用途规则](../craftime-figma-ui/references/typography-roles.md)与机器JSON，当前Web功能角色默认600，内容角色可400。必须核对真实数值与wght；分类、Tab、按钮不能因套用400正文样式且属性一致而报通过。未选中态不降低字重，小内容标签与可点击筛选分开；用户最新手改优先，旧稿不批量迁移。排版行高、宽屏英文正文建议行宽（45–75 字符）、价格/数据列等宽数字（Tabular figures）、标题寡字、正文对比度（≥ 4.5:1）与视觉对齐同步对照[排版基础与 25 项术语原则](../craftime-figma-ui/references/typography-principles.md)（不覆盖 Craftime 既有 Text Style）。

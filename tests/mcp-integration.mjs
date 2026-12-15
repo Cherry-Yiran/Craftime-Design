@@ -60,6 +60,20 @@ try{
  entry.platform='app'; entry.actual={fill:'#FFF0E6',text:'#0C1014',border:'#FFCCA6'};
  assert.equal((await checkUse()).issues[0].property,'componentUsage.text');
  checks.push('MCP scopes selection styles by platform and checks the actual label');
+ assert.match(rules.structuredContent.workflow,/nestedCorners/);
+ const nested={id:'1:1',outerId:'1:3',evidence:sample.icons[0].evidence,screenshot:sample.icons[0].screenshot,
+  corner:'topLeft',relationship:'continuous',actual:{outerRadius:16,innerRadius:6,basis:'padding',strokeWidth:1,gapX:12,gapY:7}};
+ const corners={scope:{...sample.scope,categories:{...sample.scope.categories,icons:{inScope:false,reason:'isolated fixture'},nestedCorners:{inScope:true}}},nestedCorners:[nested]};
+ const inspectCorner=async()=> (await request('tools/call',{name:'craftime_check_design',arguments:{readback:corners}})).structuredContent;
+ const oldLayout=await inspectCorner();
+ assert.equal(oldLayout.status,'有偏差');
+ assert.deepEqual(oldLayout.issues.find(x=>x.property==='nestedCorners.centerOffset').actual,{x:3,y:-2});
+ checks.push('nested corners expose the previous unequal tool insets over MCP');
+ Object.assign(nested.actual,{gapX:7,innerRadius:8});
+ assert.equal((await inspectCorner()).status,'通过');
+ delete nested.screenshot;
+ assert.equal((await inspectCorner()).status,'待验证');
+ checks.push('MCP validates corrected radii and requires screenshot evidence');
  const semantic=JSON.parse(await readFile(new URL('skills/craftime-figma-ui/references/color-semantics.json',root),'utf8'));assert.equal(semantic.roles.fieldBackground.hex,'#F6F6F6');assert.equal(semantic.roles.linkText.hex,'#018AE4');assert.equal(semantic.roles.linkText.allowUnbound,true);checks.push('existing color semantics retained');
  const report={status:'passed',version:manifest.version,checks,checkedAt:new Date().toISOString(),transport:'Actual local stdio MCP process',hostUI:'not tested; controller tests use simulated host context',stderr};
  if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(report,null,2)+'\n');

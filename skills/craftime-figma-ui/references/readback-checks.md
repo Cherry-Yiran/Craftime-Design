@@ -71,3 +71,20 @@ check-design-readback.mjs已接入check-typography.mjs，同一个craftime_check
 - 根据[选用规则](component-usage.md)先判断场景，再从[机器规则](component-usage.json)取对应 ID。优先使用精确的 posting 场景。general 只适用于相符的通用组件，勿用通用规则跳过发帖特例。实际样式不能作为选择规则的依据。
 - actual 只填真实读回，取对应 styles 所列属性。surface 是外层背景，fill 是控件底，text 为文字，mark 为独立勾，track 和 thumb 为开关轨道与滑块，border 是描边。填写最终可见的 #RRGGBB。仅 App 工具标签的混合底和边允许单通道 1 级舍入误差。另核对原始透明度、背景及绑定。
 - 缺依据、平台不匹配或状态未知报告待验证。规则外的明确例外单列原始依据和人工核对结果。不得把不适用的记录改名以获得通过。自动检查不判断操作结果是否属实，不代替截图、交互或可访问性验收。
+
+## 嵌套圆角
+
+按[嵌套圆角](nested-corners.md)逐个判断共享转角。在 `scope.categories.nestedCorners` 声明 `inScope: true` 并提交同名数组。无相关改动时可声明排除及原因。历史数据未声明此类别时，原检查范围保持不变，不能据此宣称已检查圆角。
+
+每条沿用 `id`（子节点）、`evidence` 和已复核的 `screenshot`。加上 `outerId`（父轮廓节点）、`corner`（topLeft / topRight / bottomLeft / bottomRight）、`relationship` 与 `actual.innerRadius`（有效内圆角，单位 px）。示意片段需补真实节点及证据后提交。
+
+```json
+{
+  "outerId":"parent", "id":"child", "corner":"topLeft", "relationship":"continuous",
+  "actual":{"outerRadius":16,"innerRadius":8,"basis":"padding","strokeWidth":1,"gapX":7,"gapY":7}
+}
+```
+
+- `continuous` 表示连续轮廓。`basis=padding` 的 gapX、gapY 为所选角两边的净留白，另加外描边实际占位 strokeWidth。`basis=outerEdge` 已包含描边，直接填测得的外缘距离，仍记录描边但不重复相加。相邻两边测量方向均朝内。中等内缩需在 `reason` 说明为何保持连续。实测偏移用屏幕坐标，向右、向下为正。
+- `independent`、`avatar` 和两边内缩均达到外圆角的记录需提供 `reason`、`expected.innerRadius` 及 `expected.source`（fileKey、nodeId、readAt）。`capsule` 需给出 `reason` 和 `actual.height`，按半高验算。独立形态不用补造父子间距。
+- 不能可靠归类或量取时报告待验证。检查器不推断视觉关联，也不代读图片。
