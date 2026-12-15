@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "source": "Craftime 组件规范与发帖 V10 确认场景，2026-12-15。用于选用和核对，不创建变量或迁移历史稿。",
+  "styles": {
+    "primary":         {"fill": "#FF6C00", "text": "#FFFFFF"},
+    "draftButton":     {"fill": "#F6F6F6", "text": "#0C1014"},
+    "inlineAdd":       {"fill": "#F6F6F6", "text": "#3D4043"},
+    "neutralOnWhite":  {"surface": "#FFFFFF", "fill": "#F6F6F6", "text": "#0C1014"},
+    "neutralOnGray":   {"surface": "#F6F6F6", "fill": "#FFFFFF", "text": "#0C1014"},
+    "outline":         {"border": "#FF6C00", "text": "#FF6C00"},
+    "disabled":        {"fill": "#E7E7E8", "text": "#9E9FA1"},
+    "menuSurface":     {"fill": "#F6F6F6"},
+    "privacyCheck":    {"fill": "#FF6C00", "mark": "#FFFFFF"},
+    "switchOn":        {"track": "#FF6C00", "thumb": "#FFFFFF"},
+    "switchOff":       {"track": "#B6B7B8", "thumb": "#FFFFFF"},
+    "formatMark":      {"mark": "#24282B"},
+    "toolCheck":       {"fill": "#24282B", "mark": "#FFFFFF", "text": "#0C1014"},
+    "toolTag":         {"fill": "#FFF0E6", "text": "#FF6C00", "border": "#FFCCA6"},
+    "plainTag":        {"fill": "#F6F6F6", "text": "#0C1014"}
+  },
+  "general": {
+    "primary":          {"role":"primary",   "states":{"default":"primary","hover":"primary"}},
+    "secondaryOnWhite": {"role":"secondary", "states":{"default":"neutralOnWhite"}},
+    "secondaryOnGray":  {"role":"secondary", "states":{"default":"neutralOnGray"}},
+    "brandOutline":     {"role":"outline",   "states":{"default":"outline"}},
+    "neutralMenu":      {"role":"menu",      "states":{"selected":"menuSurface","hover":"menuSurface"}}
+  },
+  "posting": {
+    "publish":          {"role":"primary",   "states":{"default":"primary","hover":"primary","disabled":"disabled"}},
+    "saveDraft":        {"role":"secondary", "states":{"default":"draftButton"}},
+    "exitSave":         {"role":"primary",   "states":{"default":"primary"}},
+    "exitDiscard":      {"role":"secondary", "states":{"default":"neutralOnWhite"}},
+    "confirm":          {"role":"primary",   "states":{"default":"primary","hover":"primary","disabled":"disabled"}},
+    "appPreview":       {"platform":"app", "role":"secondary", "states":{"default":"neutralOnWhite"}},
+    "pcPreview":        {"platform":"web", "role":"secondary", "states":{"default":"neutralOnGray"}},
+    "addTool":          {"platform":"web", "role":"secondary", "states":{"default":"inlineAdd"}},
+    "saveTools":        {"platform":"web", "role":"primary",   "states":{"default":"primary","hover":"primary","disabled":"disabled"}},
+    "privacyAudience":  {"role":"choice", "states":{"selected":"privacyCheck"}},
+    "privacyPerson":    {"role":"choice", "states":{"selected":"privacyCheck"}},
+    "privacySwitch":    {"role":"switch", "states":{"on":"switchOn","off":"switchOff"}},
+    "formatMenu":       {"platform":"web", "role":"menu", "states":{"selected":"formatMark"}},
+    "toolCheckbox":     {"platform":"web", "role":"choice", "states":{"selected":"toolCheck"}},
+    "toolTag":          {"platform":"app", "role":"tag", "states":{"selected":"toolTag","unselected":"plainTag"}}
+  }
+}

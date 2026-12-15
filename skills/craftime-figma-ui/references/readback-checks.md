@@ -62,3 +62,12 @@ MCP 工具 `craftime_check_design({readback})` 与脚本 `scripts/check-design-r
 check-design-readback.mjs已接入check-typography.mjs，同一个craftime_check_design入口执行。对当前Web文字必须提供semanticRole和usage.kind/purpose；支持角色见[规则](typography-roles.json)。它先验证用途与600/400/700分工，再保留原有actual/expected样式对照。旧的Body/Caption400即使actual与expected完全一致，作为tab/control仍判有偏差；缺少语义记录为待验证。不能把按钮伪装为smallTag/content；检查器能发现kind冲突，真实用途仍需现场读取与截图确认。
 
 真实fontWeight与fontName.variationSettings.wght不一致时报偏差，不靠style字符串推断粗细。混合字重必须分段。历史字体/平台的排除不是通过；保留historicalSource等原证据要求。本检查不会自动访问Figma，也不会拦截所有写入；设计流程须实际调用它。用户已有较粗昵称、正文强调和明确例外保留，不为套默认反向改回400。
+
+## 组件使用
+
+有适用按钮或选择控件时，设置 `scope.categories.componentUsage.inScope=true` 并提交同名数组中的真实记录。其他类别沿用原契约。历史记录未声明此项时保持原检查范围，不能据此宣称已查按钮。图文同色与变量绑定继续分别核对。
+
+- 每项有既有的 id、evidence、screenshot，以及 platform（web、app 或 h5）、module（发帖为 posting）、purpose（具体结果）、rule、state、actual。操作按钮还需 groupId，用画板、当前可见操作区与同时呈现的状态组合标识。同组列全主次操作。不同画板、弹窗和互斥状态分组。
+- 根据[选用规则](component-usage.md)先判断场景，再从[机器规则](component-usage.json)取对应 ID。优先使用精确的 posting 场景。general 只适用于相符的通用组件，勿用通用规则跳过发帖特例。实际样式不能作为选择规则的依据。
+- actual 只填真实读回，取对应 styles 所列属性。surface 是外层背景，fill 是控件底，text 为文字，mark 为独立勾，track 和 thumb 为开关轨道与滑块，border 是描边。填写最终可见的 #RRGGBB。仅 App 工具标签的混合底和边允许单通道 1 级舍入误差。另核对原始透明度、背景及绑定。
+- 缺依据、平台不匹配或状态未知报告待验证。规则外的明确例外单列原始依据和人工核对结果。不得把不适用的记录改名以获得通过。自动检查不判断操作结果是否属实，不代替截图、交互或可访问性验收。

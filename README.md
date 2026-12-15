@@ -97,6 +97,8 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 
 ### 按钮与控件
 
+**先看操作结果，再选样式。** 编辑页的存草稿、退出确认的保存分别是次操作和主操作。一个可见操作组最多一个主操作。普通菜单选中背景、发帖隐私勾选和 App 工具标签按各自用途取色。参见[组件选用](skills/craftime-figma-ui/references/component-usage.md)。评审可通过 [componentUsage 读回](skills/craftime-figma-ui/references/readback-checks.md#组件使用)核对操作组、角色和颜色。历史报告不会自动获得这项检查。
+
 | 尺寸 | 视觉高度 | 最小宽度 | 左右内边距 | 文字字号 / 行高 | Web圆角 |
 | --- | --- | --- | --- | --- | --- |
 | S | 30 | 72 | 16 | 12 / 18 | 15 |
@@ -196,6 +198,6 @@ node --test tests/*.test.mjs
 node tests/mcp-integration.mjs
 ```
 
-v0.4.11 通过 74 项测试和 12 项本地 stdio MCP 集成检查，覆盖规范读取、字重、图标、小橙闭口规则及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
+v0.4.11 通过 85 项单元测试和 15 项本地 stdio MCP 集成检查，覆盖规范读取、字重、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。
