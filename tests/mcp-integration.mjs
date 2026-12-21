@@ -23,6 +23,12 @@ try{
  assert.equal(rules.structuredContent.sources.freshness.foundationReadback.separator.confirmedHex,'#F2F2F2');
  checks.push('closed-mouth IP rule and dated Figma source differences exposed by MCP');
  const open=await request('tools/call',{name:'craftime_open',arguments:{}});assert.equal(open.structuredContent.version,manifest.version);assert.deepEqual(open.content,[]);checks.push('open tool has no implicit attachment');
+ assert.equal(open.structuredContent.workflow,rules.structuredContent.workflow);
+ for(const path of ['references/requirement-demo.md','references/mobile-preview.md','assets/demo-shell.html']){
+   assert.ok(rules.structuredContent.workflow.includes('('+path+')'));
+   assert.ok((await readFile(new URL('skills/craftime-figma-ui/'+path,root))).length>0);
+ }
+ checks.push('design workflow and panel expose the same built-in demo route, phone shell and materials');
  const resources=await request('resources/list');assert.equal(resources.resources[0].uri,'ui://craftime-design/specification');
  const resource=await request('resources/read',{uri:'ui://craftime-design/specification'});const html=resource.contents[0].text;assert.ok(html.includes(`const CLIENT_VERSION = "${manifest.version}"`));assert.ok(html.includes('state.rules.version'));assert.ok(!html.includes('v0.3.0'));assert.ok(html.includes('版本未确认'));assert.equal(resource.contents[0].mimeType,'text/html;profile=mcp-app');checks.push('MCP panel resource, generated client version, dynamic display');
  const empty=await request('tools/call',{name:'craftime_check_design',arguments:{readback:{}}});assert.equal(empty.structuredContent.status,'待验证');assert.equal(empty.structuredContent.checkedRecords,0);assert.ok(empty.structuredContent.pending.length);checks.push('missing evidence cannot pass via MCP');

@@ -1,6 +1,6 @@
 ---
 name: craftime-figma-ui
-description: 设计或优化 Craftime 页面时采用实时规范与资产，并检查实际引用和截图；支持插件附件或纯 Agent Skills 执行方式。
+description: 在 Craftime 项目中设计或优化页面、做产品需求或迭代原型。用户说「做这个需求」「把它做出来」「做个页面我看看」或要求按 PRD、TAPD、截图实现时，自动执行三端中英文交互演示流程，无需另选技能。指定 Figma 时按实时规范与资产设计并检查引用和截图。
 ---
 
 # 按 Craftime 规范设计
@@ -8,6 +8,11 @@ description: 设计或优化 Craftime 页面时采用实时规范与资产，并
 先读取 [跨 Agent 执行方式](references/host-compatibility.md)。无面板/附件协议时，按其中的纯技能方式执行；下文仅适用于 Codex 的面板、附加状态与后续操作语法不在其他宿主强制执行。
 
 支持附件的宿主在当前聊天 Craftime 规范附件已开启时，页面需求默认采用以下流程，不要求用户在每条指令中指定插件。遵循 [输入框规范开关](references/composer.md) 和 [规范使用反馈](references/interaction.md)。附件已关闭时不因历史开启记录自动采用；用户本次明确要求采用时优先。结束时显示实际规范检查结果。
+
+## 先判断交付范围
+
+- Craftime 需求实现、做出来看看、原型迭代，直接执行[需求演示规范](references/requirement-demo.md)，使用[统一手机外壳和液态玻璃规范](references/mobile-preview.md)及[演示模板](assets/demo-shell.html)。即使没有提 Demo、三端或语言，默认在同一个离线 HTML 中交付 Web、iOS、安卓及中英文，保留切端状态、目标语言按钮、实时尺寸和返回入口。不再要求单选技能或重复确认这些默认项。遵循下方相关视觉与资产规则。浏览器演示按真实浏览器结果核对，无需执行 Figma 写回或伪造节点检查。
+- 用户明确要求的端、语言和交付形式优先。只做 Figma 时沿用下方设计流程。仅分析、评审、文案、生产代码或实际发帖时不附送原型。自动采用不授权发布、写入业务数据或通知他人。用户主动关闭或移除插件附件后保留原有关闭语义。
 
 基础定义源：[Craftime 组件规范](https://www.figma.com/design/03EUC7nSmTdbnEjMOWAQ3U?node-id=2173-505)，file key `03EUC7nSmTdbnEjMOWAQ3U`。颜色 `1991:4`、字体 `1991:296`、图标 `2540:2` 按任务读取；最新用户明确规则优先于未同步的旧文字。
 

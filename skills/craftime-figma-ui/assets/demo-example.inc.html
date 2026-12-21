@@ -1,0 +1,74 @@
+<style>
+.ct-content { color:#0c1014; font:14px/1.5 "Open Sans",system-ui,sans-serif }
+.ct-content * { box-sizing:border-box }
+.ct-content button { font:inherit; font-weight:600; cursor:pointer; padding:0 16px }
+.ct-content :focus-visible { outline:2px solid #FF6C00; outline-offset:2px }
+.reader { max-width:680px; margin:auto; padding:14px 20px 32px }
+.reader header { display:flex; align-items:center; justify-content:space-between; position:relative; gap:8px }
+.reader h1 { font-size:20px; margin:0 }
+.reader h2 { font-size:1.4em; margin:0 0 12px }
+.reader article { padding:28px 0; line-height:1.8 }
+.reader p { margin:0 0 16px; color:#3D4043 }
+.reader textarea { width:100%; font:inherit; padding:14px; display:block; resize:vertical; background:#F6F6F6; border:0; border-radius:16px; color:inherit }
+.reader footer { display:flex; align-items:center; justify-content:flex-end; gap:14px; margin-top:16px }
+.reader [data-ct-material=menu] { position:absolute; top:52px; right:0; width:180px; z-index:1; transform-origin:90% 0 }
+.reader [data-ct-material=menu] button { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; border:0; background:none; color:inherit; border-radius:18px }
+.reader [aria-pressed=true]::after { content:"✓" }
+.reader [data-ct-material=menu] button:hover { background:#0c10140d }
+[data-platform]:not([data-platform=ios]) .reader :is([data-ct-material=control],[data-ct-material=menu]) { border:1px solid #CECFD0 }
+</style>
+<script>
+CraftimeDemo({
+  name:'阅读', key:'reader-example',
+  mount(page) {
+    const {root} = page
+    root.innerHTML = `<div class="reader">
+      <header><h1></h1><button type="button" data-ct-material="control" aria-expanded="false"></button>
+        <div data-ct-material="menu" hidden><button></button><button></button><button></button></div>
+      </header>
+      <article><h2></h2><p></p><p></p></article>
+      <textarea rows="3"></textarea>
+      <footer><span role="status"></span><button data-ct-material="primary"></button></footer>
+    </div>`
+    const find = s => root.querySelector(s)
+    const trigger = find('header button'), menu = find('[data-ct-material=menu]')
+    const note = find('textarea'), save = find('footer button')
+    let selected = 1, saved = false
+    function translate() {
+      const zh = page.lang === 'zh-CN'
+      find('h1').textContent = zh ? '手作笔记' : 'Maker notes'
+      trigger.textContent = zh ? '字号' : 'Text size'
+      find('h2').textContent = zh ? '给小屋留一盏灯' : 'A light in the window'
+      find('p').textContent = zh ? '装上屋顶之前，我把暖白灯贴在了窗框背面。灯珠藏住了，桌上的小茶杯却刚好亮起来。' : 'Before fitting the roof, I tucked a warm white LED behind the window frame. It lit the tiny teacup without showing the bulb.'
+      find('p + p').textContent = zh ? '试着把一小片薄纸夹在灯前，慢慢移动，直到窗上的影子柔和下来。' : 'Slide a slip of thin paper in front of the light until the shadows soften.'
+      ;[...menu.children].forEach((b,i) => {
+        b.textContent = (zh ? ['小','标准','大'] : ['Small','Default','Large'])[i]
+        b.setAttribute('aria-pressed', String(i === selected))
+      })
+      find('article').style.fontSize = [14,16,20][selected] + 'px'
+      note.placeholder = zh ? '写下你的想法' : 'Add a note'
+      note.setAttribute('aria-label', note.placeholder)
+      save.textContent = zh ? '保存笔记' : 'Save note'
+      find('[role=status]').textContent = saved ? (zh ? '本次预览已保存' : 'Saved for this session') : ''
+    }
+    function open(value) {
+      menu.hidden = !value
+      trigger.setAttribute('aria-expanded', String(value))
+    }
+    trigger.onclick = () => open(menu.hidden)
+    ;[...menu.children].forEach((b,i) => b.onclick = () => {
+      selected = i
+      open(false)
+      translate()
+      trigger.focus()
+    })
+    root.onkeydown = e => { if (e.key === 'Escape' && !menu.hidden) { open(false); trigger.focus() } }
+    root.onpointerdown = e => { if (!e.target.closest('header')) open(false) }
+    let lastNote = ''
+    save.onclick = () => { lastNote = note.value; saved = true; translate() }
+    note.oninput = () => { saved = note.value === lastNote && !!lastNote; translate() }
+    translate()
+    return {onLanguage:translate}
+  }
+})
+</script>

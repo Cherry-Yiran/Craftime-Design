@@ -4,7 +4,7 @@
     "email": "akazaakari950718@gmail.com",
     "name": "黑芝麻"
   },
-  "description": "按 Craftime UI 实时规范设计、检查 Figma 页面，并维护规范索引。",
+  "description": "按 Craftime 规范设计页面、制作三端交互演示、评审 Figma 并维护规范索引。",
   "displayName": "Craftime Design",
   "logo": "assets/craftime-logo.svg",
   "repository": "https://github.com/Cherry-Yiran/Craftime-Design",
@@ -30,8 +30,8 @@
         ],
         "developerName": "黑芝麻",
         "displayName": "Craftime Design",
-        "longDescription": "提供 Craftime 规范开关面板。开启后将工作流作为可见附件挂到当前聊天输入框，之后直接描述页面需求即可；页面设计仍读取实时 Figma 并检查引用与截图。需要 Codex 桌面版、Node.js 22 及 Figma 连接和文件权限。",
-        "shortDescription": "按 Craftime 规范设计和检查页面",
+        "longDescription": "直接描述 Craftime 需求，默认生成可切换 Web、iOS、安卓和中英文的本地交互演示，统一演示栏、设备外壳及平台材质。指定 Figma 任务时按实时规范设计和检查页面。保留规范开关面板。面板需要兼容的 Codex 宿主，本地服务需要 Node.js 22+，Figma 操作需要连接与文件权限。",
+        "shortDescription": "按 Craftime 规范设计页面、制作交互演示和检查设计稿",
         "logo": "./assets/craftime-logo.svg",
         "composerIcon": "./assets/craftime-logo.svg"
       },
@@ -44,5 +44,5 @@
     "design-system"
   ],
   "name": "craftime-design",
-  "version": "0.4.13"
+  "version": "0.5.0"
 }

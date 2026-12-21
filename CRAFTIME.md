@@ -1,9 +1,10 @@
 # Craftime 通用 Agent 入口
 
-仅在用户请求 Craftime 设计、评审、接入、状态查询或规范维护时采用以下对应流程。此文件可供没有原生插件/技能发现的 Agent 读取；需要能够访问本仓库的引用文件，不是单文件 Figma 编辑器。
+仅在用户请求 Craftime 需求实现、设计、评审、接入、状态查询或规范维护时采用以下对应流程。此文件可供没有原生插件/技能发现的 Agent 读取；需要能够访问本仓库的引用文件，不是单文件 Figma 编辑器。
 
 先读 [跨 Agent 执行方式](skills/craftime-figma-ui/references/host-compatibility.md)，再按当前任务读取一个入口：
 
+- 做需求或迭代原型时，直接走[设计入口](skills/craftime-figma-ui/SKILL.md)中的[三端演示流程](skills/craftime-figma-ui/references/requirement-demo.md)，无需单选技能。
 - 设计/优化页面：[craftime-figma-ui](skills/craftime-figma-ui/SKILL.md)
 - 只读评审：[craftime-review](skills/craftime-review/SKILL.md)
 - 检查连接：[craftime-setup](skills/craftime-setup/SKILL.md)
