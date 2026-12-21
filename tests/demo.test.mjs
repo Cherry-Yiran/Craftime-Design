@@ -39,3 +39,33 @@ test('demo CLI leaves an existing handoff untouched', t => {
   assert.notEqual(build().status,0);
   assert.equal(readFileSync(output,'utf8'),'existing');
 });
+
+function catalogFor(states) {
+  const html = buildDemo(readFileSync(example,'utf8'));
+  const script = html.match(/<script>(.*?)<\/script>/s)[1];
+  const context = vm.createContext({window:{}});
+  vm.runInContext(script,context);
+  return context.stateCatalog(states);
+}
+test('directory keeps platform order, cycles on the applicable states and searches metadata', () => {
+  const states = [
+    {id:'a',label:'列表'},
+    {id:'b',label:'展开',tag:'菜单',keywords:'popover',platforms:['ios']},
+    {id:'c',label:'保存',group:'笔记'}
+  ];
+  const catalog = catalogFor(states);
+  const web = catalog.forPlatform('web');
+  assert.deepEqual(web.map(s=>s.id),['a','c']);
+  assert.equal(catalog.step(web,'a',-1).id,'c');
+  assert.equal(catalog.step(web,'c',1).id,'a');
+  assert.equal(catalog.step(catalog.forPlatform('ios'),'a',1).id,'b');
+  assert.equal(catalog.matches(states[1],' PoPOveR '),true);
+  assert.equal(catalog.matches(states[1],'菜单'),true);
+  assert.equal(catalog.matches(states[2],'笔记'),true);
+  assert.equal(catalog.matches(states[0],'笔记'),false);
+});
+test('state directory rejects ambiguous or unnamed destinations', () => {
+  const item = {id:'same',label:'阅读'};
+  assert.throws(()=>catalogFor([item,item]),/unique id/);
+  assert.throws(()=>catalogFor([{id:'unnamed'}]),/label/);
+});

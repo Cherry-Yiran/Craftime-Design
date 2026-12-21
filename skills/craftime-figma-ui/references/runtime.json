@@ -1,6 +1,6 @@
 {
   "name": "craftime-design",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "format": "agent-skills",
   "sourceRepository": "https://github.com/Cherry-Yiran/Craftime-Design",
   "liveSpecificationRead": false

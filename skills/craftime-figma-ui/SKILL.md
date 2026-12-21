@@ -11,7 +11,7 @@ description: 在 Craftime 项目中设计或优化页面、做产品需求或迭
 
 ## 先判断交付范围
 
-- Craftime 需求实现、做出来看看、原型迭代，直接执行[需求演示规范](references/requirement-demo.md)，使用[统一手机外壳和液态玻璃规范](references/mobile-preview.md)及[演示模板](assets/demo-shell.html)。即使没有提 Demo、三端或语言，默认在同一个离线 HTML 中交付 Web、iOS、安卓及中英文，保留切端状态、目标语言按钮、实时尺寸和返回入口。不再要求单选技能或重复确认这些默认项。遵循下方相关视觉与资产规则。浏览器演示按真实浏览器结果核对，无需执行 Figma 写回或伪造节点检查。
+- Craftime 需求实现、做出来看看、原型迭代，直接执行[需求演示规范](references/requirement-demo.md)，使用[统一手机外壳和液态玻璃规范](references/mobile-preview.md)及[演示模板](assets/demo-shell.html)。即使没有提 Demo、三端或语言，默认在同一个离线 HTML 中交付 Web、iOS、安卓及中英文，多状态原型默认接入[页面状态目录](references/requirement-demo.md#页面状态)，支持编号、前后切换、分组检索、点击直达和切端同步。保留各端输入、语言、实时尺寸和返回入口。不再要求单选技能或重复确认这些默认项。遵循下方相关视觉与资产规则。浏览器演示按真实浏览器结果核对，无需执行 Figma 写回或伪造节点检查。
 - 用户明确要求的端、语言和交付形式优先。只做 Figma 时沿用下方设计流程。仅分析、评审、文案、生产代码或实际发帖时不附送原型。自动采用不授权发布、写入业务数据或通知他人。用户主动关闭或移除插件附件后保留原有关闭语义。
 
 基础定义源：[Craftime 组件规范](https://www.figma.com/design/03EUC7nSmTdbnEjMOWAQ3U?node-id=2173-505)，file key `03EUC7nSmTdbnEjMOWAQ3U`。颜色 `1991:4`、字体 `1991:296`、图标 `2540:2` 按任务读取；最新用户明确规则优先于未同步的旧文字。

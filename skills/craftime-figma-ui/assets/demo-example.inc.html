@@ -20,6 +20,14 @@
 <script>
 CraftimeDemo({
   name:'阅读', key:'reader-example',
+  states:[
+    {id:'standard', group:'阅读', label:'标准字号', tag:'默认', keywords:'normal default'},
+    {id:'sizes', group:'阅读', label:'字号选择', tag:'菜单', modal:true, keywords:'弹窗 size menu'},
+    {id:'small', group:'阅读', label:'小号正文', tag:'小', keywords:'small'},
+    {id:'large', group:'阅读', label:'大号正文', tag:'大', keywords:'large'},
+    {id:'editing', group:'笔记', label:'编辑笔记', tag:'输入', keywords:'edit'},
+    {id:'saved', group:'笔记', label:'笔记已保存', tag:'成功', keywords:'save success'}
+  ],
   mount(page) {
     const {root} = page
     root.innerHTML = `<div class="reader">
@@ -55,20 +63,32 @@ CraftimeDemo({
       menu.hidden = !value
       trigger.setAttribute('aria-expanded', String(value))
     }
-    trigger.onclick = () => open(menu.hidden)
-    ;[...menu.children].forEach((b,i) => b.onclick = () => {
-      selected = i
-      open(false)
+    const sizes = ['small','standard','large']
+    const report = () => page.reportState(!menu.hidden ? 'sizes' : saved ? 'saved' :
+      root.contains(document.activeElement) && document.activeElement === note ? 'editing' : sizes[selected])
+    function onState(id) {
+      if (sizes.includes(id)) selected = sizes.indexOf(id)
+      saved = id === 'saved'
+      open(id === 'sizes')
       translate()
+      if (id === 'editing') note.focus()
+      else root.scrollTop = 0
+    }
+    trigger.onclick = () => { open(menu.hidden); report() }
+    ;[...menu.children].forEach((b,i) => b.onclick = () => {
+      onState(sizes[i])
       trigger.focus()
+      report()
     })
-    root.onkeydown = e => { if (e.key === 'Escape' && !menu.hidden) { open(false); trigger.focus() } }
-    root.onpointerdown = e => { if (!e.target.closest('header')) open(false) }
-    let lastNote = ''
-    save.onclick = () => { lastNote = note.value; saved = true; translate() }
-    note.oninput = () => { saved = note.value === lastNote && !!lastNote; translate() }
+    root.onkeydown = e => {
+      if (e.key === 'Escape' && !menu.hidden) { open(false); trigger.focus(); report() }
+    }
+    root.onpointerdown = e => { if (!e.target.closest('header')) { open(false); report() } }
+    note.onfocus = () => { open(false); saved = false; translate(); report() }
+    save.onclick = () => { saved = true; translate(); report() }
+    note.oninput = () => { saved = false; translate(); report() }
     translate()
-    return {onLanguage:translate}
+    return {onLanguage:translate, onState}
   }
 })
 </script>
