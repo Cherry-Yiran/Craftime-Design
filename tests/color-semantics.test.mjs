@@ -22,3 +22,27 @@ test('original unbound notification Paint remains accepted',()=>assert.equal(che
 test('demo orange fails for unread messages',()=>assert.equal(checkColorSemantics([{...unread(),hex:'#FF6C00',variableNames:['selection/text']}]).status,'有偏差'));
 test('red with unrelated selection binding fails',()=>assert.equal(checkColorSemantics([{...unread(),variableNames:['selection/text']}]).status,'有偏差'));
 test('badge text uses white inverse text',()=>assert.equal(checkColorSemantics([{id:'fixture:badge-text',role:'notificationBadgeText',hex:'#FFFFFF',nodeOpacity:1,paintOpacity:1,variableNames:['text/inverse']}]).status,'通过'));
+
+const whiteSurface = id => ({id, role:'contentSurface', hex:'#FFFFFF', variableNames:['surface/raised'], nodeOpacity:1, paintOpacity:1});
+const greyCanvas = () => ({id:'canvas', role:'pageSurface', hex:'#F6F6F6', variableNames:['surface/page'], nodeOpacity:1, paintOpacity:1});
+
+test('a full white content surface needs no extra gray canvas or card record', () => {
+  const result = checkColorSemantics([whiteSurface('page-root')]);
+  assert.equal(result.status,'通过');
+  assert.equal(result.checkedRecords,1);
+});
+
+test('a gray canvas and separate white cards pass with their respective bindings', () => {
+  const result = checkColorSemantics([greyCanvas(),whiteSurface('card-1'),whiteSurface('card-2')]);
+  assert.equal(result.status,'通过');
+  assert.equal(result.checkedRecords,3);
+});
+
+test('layout freedom preserves variable semantics, opacity and input backgrounds', () => {
+  for (const record of [
+    {...whiteSurface('page-root'),variableNames:['surface/page']},
+    {...greyCanvas(),variableNames:['field/background']},
+    {...whiteSurface('card'),nodeOpacity:0.8},
+    {...whiteSurface('input'),role:'fieldBackground',variableNames:['field/background']}
+  ]) assert.equal(checkColorSemantics([record]).status,'有偏差');
+});

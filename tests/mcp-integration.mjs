@@ -33,6 +33,15 @@ try{
  const guide=await readFile(new URL('skills/craftime-figma-ui/references/requirement-demo.md',root),'utf8');
  assert.ok(guide.includes('## 页面状态') && guide.includes('page.reportState(id)'));
  checks.push('MCP routes multi-state work to the built-in directory and two-way navigation');
+ const decisionAnchor = 'design-decisions.md#页面设计与创新';
+ const reviewWorkflow = await readFile(new URL('skills/craftime-review/SKILL.md',root),'utf8');
+ const decisions = await readFile(new URL('skills/craftime-figma-ui/references/design-decisions.md',root),'utf8');
+ for(const entry of [rules.structuredContent.workflow,open.structuredContent.workflow,reviewWorkflow,guide]) {
+   assert.ok(entry.includes(decisionAnchor) && entry.includes('历史页面只作参考'));
+   assert.ok(entry.includes('纯白底') && entry.includes('灰底白卡'));
+ }
+ assert.ok(decisions.includes('## 页面设计与创新'));
+ checks.push('design, panel, demo and review share the same layout discretion and historical reference guidance');
  const resources=await request('resources/list');assert.equal(resources.resources[0].uri,'ui://craftime-design/specification');
  const resource=await request('resources/read',{uri:'ui://craftime-design/specification'});const html=resource.contents[0].text;assert.ok(html.includes(`const CLIENT_VERSION = "${manifest.version}"`));assert.ok(html.includes('state.rules.version'));assert.ok(!html.includes('v0.3.0'));assert.ok(html.includes('版本未确认'));assert.equal(resource.contents[0].mimeType,'text/html;profile=mcp-app');checks.push('MCP panel resource, generated client version, dynamic display');
  const empty=await request('tools/call',{name:'craftime_check_design',arguments:{readback:{}}});assert.equal(empty.structuredContent.status,'待验证');assert.equal(empty.structuredContent.checkedRecords,0);assert.ok(empty.structuredContent.pending.length);checks.push('missing evidence cannot pass via MCP');

@@ -17,12 +17,12 @@
 
 ### 2. 中性表面与浅底
 
-内容表面使用 `#FFFFFF`，页面、输入/搜索默认背景、只读输入背景、普通菜单 Hover 与既有中性已选背景统一为 `#F6F6F6`（100% 不透明），各用途保留独立语义变量：
+先按[当前任务](design-decisions.md#页面设计与创新)选择布局，再按实际表面核对色值和绑定。灰底白卡分别记录灰色画布与白色卡片。纯白底直接以白色内容面铺满页面，只检查实际存在的表面，无需补灰色底层或包一层卡片。不要按图层名、根节点位置或旧稿底色强制选择 `pageSurface`。两种表面均为 100% 不透明，输入、只读、菜单悬停和选中状态仍使用各自的语义变量。
 
 | 用途 | 变量 | 当前值 | 机器检查角色 |
 | --- | --- | --- | --- |
-| 内容表面 | `surface/raised` | `#FFFFFF` | `contentSurface` |
-| 页面背景 | `surface/page` | `#F6F6F6` | `pageSurface` |
+| 整页白底或白色卡片 | `surface/raised` | `#FFFFFF` | `contentSurface` |
+| 灰色页面画布 | `surface/page` | `#F6F6F6` | `pageSurface` |
 | 输入 / 搜索默认背景 | `field/background` | `#F6F6F6` | `fieldBackground` |
 | 只读输入背景 | `field/read-only` | `#F6F6F6`（值文字用 `text/body`） | `readOnlyField` |
 | 普通菜单 Hover | `surface/hover` | `#F6F6F6` | `menuHover` |

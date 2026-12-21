@@ -2,9 +2,9 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.5.1**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.5.2**。
 
-[页面状态目录](skills/craftime-figma-ui/references/requirement-demo.md#页面状态) · [需求演示规范](skills/craftime-figma-ui/references/requirement-demo.md) · [手机外壳与液态玻璃](skills/craftime-figma-ui/references/mobile-preview.md) · [演示模板](skills/craftime-figma-ui/assets/demo-shell.html)
+[页面设计与创新](skills/craftime-figma-ui/references/design-decisions.md#页面设计与创新) · [页面状态目录](skills/craftime-figma-ui/references/requirement-demo.md#页面状态) · [需求演示规范](skills/craftime-figma-ui/references/requirement-demo.md) · [手机外壳与液态玻璃](skills/craftime-figma-ui/references/mobile-preview.md) · [演示模板](skills/craftime-figma-ui/assets/demo-shell.html)
 
 在 Craftime 项目中说「把这个需求做出来」，设计入口会按需求生成可交互的 Web、iOS 和安卓中英文离线演示。多状态需求自带分组目录、前后切换、搜索直达和跨端定位。已指定单端、只做 Figma 或仅分析时按指定范围执行。沿用现有插件，不用另外安装或选择演示技能。
 
@@ -55,7 +55,7 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 
 ## 设计规范速览
 
-浅色界面以内容与手工作品为视觉重心；通过文字层级、间距和白色表面组织信息，品牌橙用于识别与主要操作。
+历史页面只作参考。AI 根据用户目标、内容关系、信息密度与操作路径自主设计。可以选择灰底配白色卡片、纯白底或更合适的组织方式。保留品牌、组件和平台规范，允许改进信息架构、布局与交互。
 
 ![Craftime 设计规范：颜色、Web 字体、按钮和间距示例](assets/design-system-overview.svg)
 
@@ -66,8 +66,8 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 | 用途 | 色值 | 使用要点 |
 | --- | --- | --- |
 | 品牌、主要操作 | `#FF6C00` | 主操作与品牌识别；不把所有次要操作都做成橙色 |
-| 页面、输入/搜索默认底色 | `#F6F6F6` | 色值共用，`surface/page`、`field/background`等语义仍分别保留 |
-| 内容表面 | `#FFFFFF` | 白色内容区；取消独立分组浅底，以间距和标题组织 |
+| 灰色画布、输入/搜索默认底色 | `#F6F6F6` | 色值共用，`surface/page`、`field/background`等语义仍分别保留 |
+| 白色内容表面 | `#FFFFFF` | `surface/raised` 可铺满整页或用于卡片，按内容关系决定是否分组 |
 | 主要文字 / 正文 | `#0C1014` / `#3D4043` | 按文字用途区分 |
 | 辅助文字、常规图标 | `#6B6E70` | 有效辅助信息；不使用禁用灰代替 |
 | 禁用文字 | `#9E9FA1` | 仅用于真正禁用状态 |
@@ -216,6 +216,6 @@ node tests/mcp-integration.mjs
 3. 分别在两个完整候选包中运行上方测试。从其中一端执行 `node scripts/check-spec-sync.mjs /path/to/other-package`。缺失、新增、内容不同或版本不符时先解决差异，禁止分别生成清单来掩盖不同。
 4. 发布后重新读取账号插件和 GitHub 提交，按相同清单逐项比对，并单独确认当前宿主返回的版本与工作流。比对失败时记录未同步的文件及发布状态。
 
-v0.5.1 通过 101 项单元测试和 20 项本地 stdio MCP 集成检查，覆盖嵌套圆角、配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
+v0.5.2 通过 104 项单元测试和 21 项本地 stdio MCP 集成检查，覆盖嵌套圆角、配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。
