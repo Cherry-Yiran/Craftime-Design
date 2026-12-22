@@ -1,6 +1,6 @@
 interface:
   display_name: "Craftime · 按规范设计"
-  short_description: "按 Craftime 规范制作三端交互演示、设计 Figma 页面并检查结果"
+  short_description: "按 Craftime 规范制作三端九语单文件交互演示、设计 Figma 页面并检查结果"
   default_prompt: "使用 $craftime-figma-ui 按 Craftime 规范设计页面，先显示启用状态，完成后给出规范检查结果。"
 
 policy:

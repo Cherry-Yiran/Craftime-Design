@@ -69,3 +69,75 @@ test('state directory rejects ambiguous or unnamed destinations', () => {
   assert.throws(()=>catalogFor([item,item]),/unique id/);
   assert.throws(()=>catalogFor([{id:'unnamed'}]),/label/);
 });
+
+function shellContext() {
+  const html = buildDemo(readFileSync(example,'utf8'));
+  const script = html.match(/<script>(.*?)<\/script>/s)[1];
+  const context = vm.createContext({window:{}});
+  vm.runInContext(script,context);
+  return context;
+}
+
+test('default language catalog provides all 9 V3.0 languages, resolves ?lang= subtags and defaults to English', () => {
+  const ctx = shellContext();
+  const catalog = ctx.languageCatalog();
+  assert.deepEqual(Array.from(catalog.list, l => l.code), ['en','zh','nl','fr','de','es','it','ja','th']);
+  assert.equal(catalog.defaultCode, 'en');
+  assert.equal(catalog.resolve('th'), 'th');
+  assert.equal(catalog.resolve('DE'), 'de');
+  assert.equal(catalog.resolve('zh-CN'), 'zh');
+  assert.equal(catalog.resolve('zh_Hans'), 'zh');
+  assert.equal(catalog.resolve('ja-JP'), 'ja');
+  assert.equal(catalog.resolve('unsupported'), 'en');
+  assert.equal(catalog.resolve(''), 'en');
+  assert.equal(catalog.resolve(null), 'en');
+  const legacy = ctx.languageCatalog(['zh-CN','en'], 'zh-CN');
+  assert.equal(legacy.resolve('zh'), 'zh-CN');
+  assert.equal(legacy.resolve('en'), 'en');
+  assert.throws(() => ctx.languageCatalog(['en','en']), /unique code/);
+});
+
+test('scenario catalog validates unique ids and falls back to the first scenario', () => {
+  const ctx = shellContext();
+  const catalog = ctx.scenarioCatalog([
+    {id:'normal', label:'正常数据'},
+    {id:'zero', label:'零值'},
+    {id:'empty', label:'空数据'},
+    {id:'error', label:'加载失败'}
+  ]);
+  assert.equal(catalog.resolve('empty'), 'empty');
+  assert.equal(catalog.resolve('unknown'), 'normal');
+  assert.throws(() => ctx.scenarioCatalog([{id:'dup',label:'A'},{id:'dup',label:'B'}]), /unique id/);
+  assert.throws(() => ctx.scenarioCatalog([{id:'nolabel'}]), /label/);
+});
+
+test('example fragment ships V3.0 centralized config, actions, 4 scenarios and complete 9-language copy', () => {
+  const src = readFileSync(example,'utf8');
+  assert.ok(src.includes('数据与配置'));
+  assert.ok(src.includes('业务操作'));
+  const script = src.match(/<script>(.*?)<\/script>/s)[1];
+  const ctx = vm.createContext({});
+  ctx.CraftimeDemo = cfg => { ctx.config = cfg; };
+  vm.runInContext(script + '; globalThis.__exported = {DEMO_CONFIG, I18N, BUSINESS_ACTIONS};', ctx);
+  const {DEMO_CONFIG, I18N, BUSINESS_ACTIONS} = ctx.__exported;
+  assert.deepEqual(Object.keys(DEMO_CONFIG.scenarios).sort(), ['empty','error','normal','zero']);
+  assert.equal(DEMO_CONFIG.formalShareUrl, '');
+  assert.ok(Object.keys(BUSINESS_ACTIONS).length >= 3);
+  const langs = ['en','zh','nl','fr','de','es','it','ja','th'];
+  assert.deepEqual(Object.keys(I18N), langs);
+  const baseKeys = Object.keys(I18N.en).sort();
+  for (const code of langs) {
+    assert.deepEqual(Object.keys(I18N[code]).sort(), baseKeys, `Missing/extra keys in ${code}`);
+    assert.notEqual(I18N[code].pageTitle, code === 'en' ? '' : I18N.en.pageTitle);
+  }
+  assert.deepEqual(Array.from(ctx.config.scenarios, s => s.id), ['normal','zero','empty','error']);
+});
+
+test('shell template reads ?lang= and preserves language when switching scenarios or states', () => {
+  const html = buildDemo(readFileSync(example,'utf8'));
+  assert.ok(html.includes("searchParams.get('lang')"));
+  assert.ok(html.includes("searchParams.get('scenario')"));
+  assert.ok(html.includes('id="preview-language-select"'));
+  assert.ok(html.includes('id="preview-scenario"'));
+  assert.ok(!html.includes('page.root.lang =') || html.match(/page\.root\.lang\s*=/g).length === 1);
+});

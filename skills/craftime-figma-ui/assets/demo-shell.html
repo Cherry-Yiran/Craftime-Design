@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -464,6 +464,94 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px }
 .shell-pill--states[aria-expanded="true"] .shell-pill-count {
   background: rgb(255 108 0 / .14);
 }
+.shell-menu { position: relative; flex: none }
+.shell-menu[hidden] { display: none !important }
+.shell-menu-btn {
+  height: 34px;
+  max-width: 136px;
+  padding: 0 10px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--page);
+  color: var(--ink);
+  font: 600 12.5px/18px "Open Sans", "PingFang SC", system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color .14s ease, border-color .14s ease;
+}
+.shell-menu-btn:hover { background: var(--line); border-color: var(--border) }
+.shell-menu-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px }
+.shell-menu-btn span { overflow: hidden; text-overflow: ellipsis }
+.shell-menu-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .15s ease;
+}
+.shell-menu-btn[aria-expanded="true"] svg { transform: rotate(180deg) }
+.shell-menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 156px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  box-shadow: 0 10px 28px rgb(12 16 20 / .12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 40;
+}
+.shell-menu-list[hidden] { display: none !important }
+.shell-menu-item {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 12.5px/18px "Open Sans", "PingFang SC", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.shell-menu-item:hover { background: var(--page) }
+.shell-menu-item:focus-visible { outline: 2px solid var(--brand); outline-offset: -1px }
+.shell-menu-item[aria-checked="true"] { background: var(--page); color: var(--ink) }
+.shell-menu-meta { font-size: 11px; font-weight: 600; color: var(--secondary); text-transform: uppercase }
+.shell-menu-item[aria-checked="true"] .shell-menu-meta { color: var(--brand) }
+.drawer-field { display: none; flex-direction: column; gap: 6px }
+.drawer-field-label { font-size: 11px; line-height: 16px; font-weight: 600; color: var(--secondary) }
+.drawer-pills { display: flex; flex-wrap: wrap; gap: 6px }
+.drawer-pill {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--body);
+  font: 600 12px/16px "Open Sans", "PingFang SC", system-ui, sans-serif;
+  cursor: pointer;
+}
+.drawer-pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--raised) }
 /* Right-Side All-States Directory Drawer */
 .state-drawer {
   width: var(--drawer-w);
@@ -694,9 +782,14 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px }
   :host([data-states]) .name {display:none}
   :host([data-states]) header {gap:8px; padding-inline:12px}
 }
-@media(max-width:820px){ .stepper {display:none} }
+@media(max-width:820px){
+  .stepper {display:none}
+  :host([data-states]) #preview-scenario-wrap {display:none}
+  .drawer-field:not([hidden]) {display:flex}
+}
 @media(max-width:620px){
   .shell-pill, :host([data-states]) #preview-language { padding-inline:8px }
+  .shell-menu-btn { max-width:96px; padding:0 8px; gap:3px; font-size:12px }
   :host([data-states]) header { padding-inline:6px; gap:4px }
   .state-tools { gap:4px }
   :host([data-states]) #preview-community { display:none }
@@ -711,9 +804,10 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px }
   :host([data-states]) header {padding-inline:3px;gap:2px}
   .state-tools { gap:2px }
   .shell-pill, :host([data-states]) #preview-language { padding-inline:5px }
+  .shell-menu-btn { max-width:78px; padding:0 6px }
 }
 </style>
-<header>
+<header lang="zh-CN">
   <div class="name"><b>Craftime</b><span></span></div>
   <div class="switch" role="group" aria-label="切换预览端">
     <button type="button" aria-controls="web" aria-pressed="false">Web</button>
@@ -734,7 +828,21 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px }
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </div>
-  <button type="button" id="preview-language" translate="no" aria-label="切换语言"></button>
+    <div class="shell-menu" id="preview-scenario-wrap" hidden>
+      <button type="button" id="preview-scenario" class="shell-menu-btn" translate="no" aria-haspopup="menu" aria-expanded="false" aria-label="切换数据场景">
+        <span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="shell-menu-list" id="preview-scenario-menu" role="menu" hidden></div>
+    </div>
+    <div class="shell-menu" id="preview-language-wrap" hidden>
+      <button type="button" id="preview-language-select" class="shell-menu-btn" translate="no" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言">
+        <span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="shell-menu-list" id="preview-language-menu" role="menu" hidden></div>
+    </div>
+    <button type="button" id="preview-language" translate="no" aria-label="切换语言"></button>
     <button type="button" class="shell-pill shell-pill--states" id="drawer-toggle" aria-expanded="false" aria-label="页面状态" aria-controls="state-drawer">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
       <span class="state-caption">页面状态</span>
@@ -743,7 +851,7 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px }
   </div>
 </header>
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside hidden class="state-drawer" id="state-drawer" aria-label="全部页面状态目录">
+  <aside hidden class="state-drawer" id="state-drawer" lang="zh-CN" aria-label="全部页面状态目录">
     <div class="drawer-head">
       <div class="drawer-head-row">
         <div class="drawer-title-wrap">
@@ -755,13 +863,17 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px }
         </button>
       </div>
       <button type="button" id="drawer-home" hidden></button>
+      <div class="drawer-field" id="drawer-scenario-wrap" hidden>
+        <span class="drawer-field-label">数据场景</span>
+        <div class="drawer-pills" id="drawer-scenario" role="group" aria-label="切换数据场景"></div>
+      </div>
       <div class="drawer-search-box">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" class="drawer-search" id="state-search" placeholder="筛选状态、弹窗、空态…" aria-label="筛选页面状态">
       </div>
     </div>
     <div class="drawer-body" id="state-list"></div>
-    <div class="drawer-foot">点击状态直达，切端同步相同状态</div>
+    <div class="drawer-foot">点击状态直达，切端同步相同状态与语言</div>
   </aside>
 </template>
 </div>
@@ -801,6 +913,63 @@ button:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px }
 </template>
 <div id="ct-stage"></div>
 <script>
+// Vibe Coding V3.0 canonical 9 languages (?lang= defaults to en).
+const CRAFTIME_LANGUAGES = [
+  {code:'en', label:'English', short:'EN'},
+  {code:'zh', label:'简体中文', short:'中文'},
+  {code:'nl', label:'Nederlands', short:'NL'},
+  {code:'fr', label:'Français', short:'FR'},
+  {code:'de', label:'Deutsch', short:'DE'},
+  {code:'es', label:'Español', short:'ES'},
+  {code:'it', label:'Italiano', short:'IT'},
+  {code:'ja', label:'日本語', short:'日本語'},
+  {code:'th', label:'ไทย', short:'ไทย'}
+];
+
+function languageCatalog(languages = CRAFTIME_LANGUAGES, fallback = 'en') {
+  const known = new Map(CRAFTIME_LANGUAGES.map(item => [item.code, item]));
+  const seen = new Set();
+  const list = languages.map(entry => {
+    const item = typeof entry === 'string'
+      ? (known.get(entry) || known.get(entry.toLowerCase()) || {code: entry, label: entry, short: entry.toUpperCase()})
+      : entry;
+    if (!item?.code || !item?.label || seen.has(item.code)) throw Error('Languages require a unique code and a label');
+    seen.add(item.code);
+    return {code: item.code, label: item.label, short: item.short || item.label};
+  });
+  if (!list.length) throw Error('Specify at least one language');
+  const exact = new Map(list.map(item => [item.code.toLowerCase(), item.code]));
+  const base = new Map();
+  for (const item of list) {
+    const key = item.code.toLowerCase().split(/[-_]/)[0];
+    if (!base.has(key)) base.set(key, item.code);
+  }
+  const match = value => {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    const norm = value.trim().toLowerCase().replace(/_/g, '-');
+    return exact.get(norm) || base.get(norm.split('-')[0]) || null;
+  };
+  const defaultCode = match(fallback) || list[0].code;
+  return {
+    list,
+    defaultCode,
+    resolve(value) { return match(value) || defaultCode; },
+    get(code) { return list.find(item => item.code === code) || list[0]; }
+  };
+}
+
+function scenarioCatalog(scenarios = []) {
+  const ids = new Set();
+  for (const item of scenarios) {
+    if (!item?.id || !item?.label || ids.has(item.id)) throw Error('Scenarios require a unique id and a label');
+    ids.add(item.id);
+  }
+  return {
+    list: scenarios.slice(),
+    resolve(id) { return scenarios.find(s => s.id === id)?.id || scenarios[0]?.id || ''; }
+  };
+}
+
 // A state is a reversible preview destination. Never submit an action when navigating.
 function stateCatalog(states) {
   const ids = new Set();
@@ -942,7 +1111,16 @@ function makeStateDirectory(states, controls, host, stage, getPage) {
   };
 }
 
-window.CraftimeDemo = function ({name, key, mount, platforms = ['web','ios','android'], initialLanguage = 'zh-CN', bilingual = true, states = []}) {
+window.CraftimeDemo = function ({
+  name, key, mount,
+  platforms = ['web','ios','android'],
+  languages,
+  initialLanguage = 'en',
+  bilingual = true,
+  states = [],
+  scenarios = [],
+  initialScenario
+}) {
   const host = document.getElementById('ct-controls');
   if (!host.shadowRoot) host.attachShadow({mode:'open'}).append(host.querySelector('template').content);
   const controls = host.shadowRoot;
@@ -952,15 +1130,107 @@ window.CraftimeDemo = function ({name, key, mount, platforms = ['web','ios','and
     return !b.hidden;
   });
   if (!tabs.length) throw Error('Specify at least one supported platform');
+  const effectiveFallback = typeof initialLanguage === 'function' ? 'en' : initialLanguage;
+  const langCatalog = languageCatalog(
+    languages || (bilingual ? CRAFTIME_LANGUAGES : [effectiveFallback]),
+    effectiveFallback
+  );
+  const scenCatalog = scenarioCatalog(scenarios);
+  const searchParams = new URLSearchParams(location.search);
+  const hasUrlLang = searchParams.has('lang');
+  const urlLang = hasUrlLang ? langCatalog.resolve(searchParams.get('lang')) : null;
+  const urlScenario = searchParams.has('scenario') ? scenCatalog.resolve(searchParams.get('scenario')) : null;
+
   const language = controls.querySelector('#preview-language');
-  language.hidden = !bilingual;
+  const languageWrap = controls.querySelector('#preview-language-wrap');
+  const languageBtn = controls.querySelector('#preview-language-select');
+  const languageMenu = controls.querySelector('#preview-language-menu');
+  const scenarioWrap = controls.querySelector('#preview-scenario-wrap');
+  const scenarioBtn = controls.querySelector('#preview-scenario');
+  const scenarioMenu = controls.querySelector('#preview-scenario-menu');
+  const drawerScenarioWrap = controls.querySelector('#drawer-scenario-wrap');
+  const drawerScenario = controls.querySelector('#drawer-scenario');
+  const showLang = bilingual && langCatalog.list.length > 1;
+  const useLangSelect = showLang && langCatalog.list.length > 2;
+  language.hidden = !showLang || useLangSelect;
+  languageWrap.hidden = !useLangSelect;
+  const hasScenarios = scenCatalog.list.length > 0;
+  scenarioWrap.hidden = !hasScenarios;
+  drawerScenarioWrap.hidden = !hasScenarios;
+  const openMenus = [];
+  function closeMenus(except) {
+    for (const pair of openMenus) {
+      if (pair.menu === except) continue;
+      pair.menu.hidden = true;
+      pair.btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  function wireMenu(btn, menu, items, onPick) {
+    openMenus.push({btn, menu});
+    menu.replaceChildren(...items.map(item => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'shell-menu-item';
+      row.role = 'menuitemradio';
+      row.dataset.value = item.value;
+      const text = document.createElement('span');
+      text.textContent = item.label;
+      const meta = document.createElement('span');
+      meta.className = 'shell-menu-meta';
+      meta.textContent = item.meta || '';
+      row.append(text, meta);
+      row.onclick = () => { closeMenus(); onPick(item.value); btn.focus(); };
+      return row;
+    }));
+    btn.onclick = () => {
+      const next = menu.hidden;
+      closeMenus(next ? menu : null);
+      menu.hidden = !next;
+      btn.setAttribute('aria-expanded', String(next));
+    };
+  }
+  if (useLangSelect) {
+    wireMenu(languageBtn, languageMenu,
+      langCatalog.list.map(item => ({value: item.code, label: item.label, meta: item.code})),
+      code => applyLanguage(current, code, true));
+  }
+  if (hasScenarios) {
+    wireMenu(scenarioBtn, scenarioMenu,
+      scenCatalog.list.map(item => ({value: item.id, label: item.label})),
+      id => applyScenario(current, id, true));
+    drawerScenario.replaceChildren(...scenCatalog.list.map(item => {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'drawer-pill';
+      pill.dataset.value = item.id;
+      pill.textContent = item.label;
+      pill.onclick = () => applyScenario(current, item.id, true);
+      return pill;
+    }));
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!e.composedPath().some(node => node?.classList?.contains?.('shell-menu'))) closeMenus();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && openMenus.some(p => !p.menu.hidden)) {
+      e.stopPropagation();
+      closeMenus();
+    }
+  });
   const home = controls.querySelector('#preview-community');
   const size = controls.querySelector('output');
   const views = new Map();
   let current;
+  let activeScenario = urlScenario || scenCatalog.resolve(initialScenario);
+  let chosenLang = urlLang;
   const directory = makeStateDirectory(states, controls, host, stage, () => current);
-  if (!directory) size.before(language);
-  else language.classList.add('shell-pill');
+  if (!directory) {
+    if (hasScenarios) size.before(scenarioWrap);
+    if (useLangSelect) size.before(languageWrap);
+    else if (showLang) size.before(language);
+  } else {
+    language.classList.add('shell-pill');
+  }
   const idOf = b => b.getAttribute('aria-controls');
   const title = name.endsWith('演示') ? name : name + '演示';
   controls.querySelector('.name span').textContent = title;
@@ -971,11 +1241,51 @@ window.CraftimeDemo = function ({name, key, mount, platforms = ['web','ios','and
     const device = platform === 'web' ? '' : platform === 'ios' ? 'iOS · ' : 'Android · ';
     size.textContent = device + screen.offsetWidth + ' × ' + screen.offsetHeight;
   }
+  function updateQuery(param, value) {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set(param, value);
+      history.replaceState(null, '', url);
+    } catch {}
+  }
   function sync() {
-    const zh = current.root.lang === 'zh-CN';
-    language.textContent = directory ? (zh ? '中文 · EN' : 'EN · 中文') : (zh ? 'English' : '中文');
-    language.lang = zh ? 'en' : 'zh-CN';
-    language.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
+    document.documentElement.lang = current.lang;
+    if (useLangSelect) {
+      const activeLang = langCatalog.get(current.lang);
+      languageBtn.querySelector('span').textContent = activeLang.label;
+      languageBtn.dataset.value = activeLang.code;
+      for (const item of languageMenu.children) {
+        const checked = item.dataset.value === activeLang.code;
+        item.setAttribute('aria-checked', String(checked));
+        item.querySelector('.shell-menu-meta').textContent = checked ? '✓ ' + item.dataset.value : item.dataset.value;
+      }
+    } else if (showLang) {
+      const [first, second] = langCatalog.list;
+      const isFirst = current.lang === first.code;
+      const other = isFirst ? second : first;
+      const isZhPair = (first.code.startsWith('zh') && second.code === 'en') || (first.code === 'en' && second.code.startsWith('zh'));
+      if (isZhPair) {
+        const zh = current.lang.startsWith('zh');
+        language.textContent = directory ? (zh ? '中文 · EN' : 'EN · 中文') : (zh ? 'English' : '中文');
+      } else {
+        language.textContent = directory ? (langCatalog.get(current.lang).short + ' · ' + other.short) : other.label;
+      }
+      language.lang = other.code;
+      language.setAttribute('aria-label', 'Switch to ' + other.label);
+    }
+    if (hasScenarios) {
+      const activeScen = scenCatalog.list.find(s => s.id === current.scenario) || scenCatalog.list[0];
+      scenarioBtn.querySelector('span').textContent = activeScen.label;
+      scenarioBtn.dataset.value = activeScen.id;
+      for (const item of scenarioMenu.children) {
+        const checked = item.dataset.value === activeScen.id;
+        item.setAttribute('aria-checked', String(checked));
+        item.querySelector('.shell-menu-meta').textContent = checked ? '✓' : '';
+      }
+      for (const pill of drawerScenario.children) {
+        pill.setAttribute('aria-pressed', String(pill.dataset.value === activeScen.id));
+      }
+    }
     home.hidden = !current.homeAction;
     home.textContent = current.homeLabel;
     const drawerHome = controls.querySelector('#drawer-home');
@@ -987,6 +1297,40 @@ window.CraftimeDemo = function ({name, key, mount, platforms = ['web','ios','and
     };
     measure();
   }
+  function applyLanguage(page, nextLang, persist = true) {
+    const resolved = langCatalog.resolve(nextLang);
+    if (page.lang === resolved) return;
+    const {scrollTop, scrollLeft} = page.root;
+    const anchor = page.root.style.overflowAnchor;
+    page.root.style.overflowAnchor = 'none';
+    page.root.lang = resolved;
+    page.ui.onLanguage?.(resolved);
+    page.root.scrollTo({top:scrollTop, left:scrollLeft, behavior:'instant'});
+    page.root.style.overflowAnchor = anchor;
+    if (persist) {
+      chosenLang = resolved;
+      try { localStorage.setItem(page.prefix+'language', resolved) } catch {}
+      updateQuery('lang', resolved);
+    }
+    if (page === current) sync();
+  }
+  function applyScenario(page, nextScenario, persist = true) {
+    if (!hasScenarios) return;
+    const resolved = scenCatalog.resolve(nextScenario);
+    if (page._scenario === resolved) return;
+    const {scrollTop, scrollLeft} = page.root;
+    const anchor = page.root.style.overflowAnchor;
+    page.root.style.overflowAnchor = 'none';
+    page._scenario = resolved;
+    page.ui.onScenario?.(resolved);
+    page.root.scrollTo({top:scrollTop, left:scrollLeft, behavior:'instant'});
+    page.root.style.overflowAnchor = anchor;
+    if (persist) {
+      activeScenario = resolved;
+      updateQuery('scenario', resolved);
+    }
+    if (page === current) sync();
+  }
   function create(platform) {
     const shell = document.createElement('section');
     shell.id = platform;
@@ -997,13 +1341,26 @@ window.CraftimeDemo = function ({name, key, mount, platforms = ['web','ios','and
     root.className = 'ct-content';
     screen.append(root);
     const prefix = 'craftime.' + key + '.' + platform + '.';
-    let lang = typeof initialLanguage === 'function' ? initialLanguage(platform) : initialLanguage;
-    if (bilingual) try { lang = localStorage.getItem(prefix+'language') || lang } catch {}
-    root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    let lang = chosenLang;
+    if (!lang && showLang) {
+      try { lang = localStorage.getItem(prefix+'language') } catch {}
+    }
+    if (!lang) lang = typeof initialLanguage === 'function' ? initialLanguage(platform) : initialLanguage;
+    root.lang = langCatalog.resolve(lang);
     stage.append(shell);
     const page = {root, screen, shell, platform, prefix, homeLabel:'', homeAction:null,
+      _scenario: activeScenario,
       reportState(id) { directory?.report(page, id); },
-      get lang() { return root.lang },
+      reportScenario(id) {
+        if (!hasScenarios) return;
+        const resolved = scenCatalog.resolve(id);
+        page._scenario = activeScenario = resolved;
+        if (page === current) sync();
+      },
+      setScenario(id) { applyScenario(page, id, true); },
+      get scenario() { return page._scenario; },
+      get lang() { return root.lang; },
+      get languages() { return langCatalog.list.slice(); },
       setHome(label, action) {
         page.homeLabel = label || '';
         page.homeAction = action;
@@ -1026,21 +1383,15 @@ window.CraftimeDemo = function ({name, key, mount, platforms = ['web','ios','and
     current = views.get(platform) || create(platform);
     document.title = tab.textContent + ' ' + title + ' · Craftime';
     measure();
+    if (chosenLang && current.lang !== chosenLang) applyLanguage(current, chosenLang, false);
+    if (hasScenarios && current.scenario !== activeScenario) applyScenario(current, activeScenario, false);
     current.ui.onShow?.();
     directory?.activate(current);
     sync();
   }
   language.onclick = () => {
-    const page = current;
-    const {scrollTop, scrollLeft} = page.root;
-    const anchor = page.root.style.overflowAnchor;
-    page.root.style.overflowAnchor = 'none';
-    page.root.lang = page.lang === 'en' ? 'zh-CN' : 'en';
-    page.ui.onLanguage(page.lang);
-    page.root.scrollTo({top:scrollTop, left:scrollLeft, behavior:'instant'});
-    page.root.style.overflowAnchor = anchor;
-    try { localStorage.setItem(page.prefix+'language', page.lang) } catch {}
-    sync();
+    const [first, second] = langCatalog.list;
+    applyLanguage(current, current.lang === first.code ? second.code : first.code, true);
   };
   home.onclick = () => current.homeAction?.();
   for (const b of tabs) b.onclick = () => {

@@ -94,6 +94,15 @@ try{
  assert.equal((await inspectCorner()).status,'待验证');
  checks.push('MCP validates corrected radii and requires screenshot evidence');
  const semantic=JSON.parse(await readFile(new URL('skills/craftime-figma-ui/references/color-semantics.json',root),'utf8'));assert.equal(semantic.roles.fieldBackground.hex,'#F6F6F6');assert.equal(semantic.roles.linkText.hex,'#018AE4');assert.equal(semantic.roles.linkText.allowUnbound,true);checks.push('existing color semantics retained');
+ assert.ok(rules.structuredContent.workflow.includes('(references/vibe-coding-delivery.md)'));
+ assert.match(rules.structuredContent.workflow,/数据与配置/);
+ assert.match(rules.structuredContent.workflow,/业务操作/);
+ assert.match(rules.structuredContent.workflow,/\?lang=/);
+ const vibeDoc=await readFile(new URL('skills/craftime-figma-ui/references/vibe-coding-delivery.md',root),'utf8');
+ for (const token of ['V3.0','数据与配置','业务操作','?lang=','`en`','`zh`','`nl`','`fr`','`de`','`es`','`it`','`ja`','`th`','交付前自检']) {
+  assert.ok(vibeDoc.includes(token), `vibe-coding-delivery.md missing ${token}`);
+ }
+ checks.push('MCP exposes Vibe Coding V3.0 single-file delivery, 9 languages, centralized config and actions');
  const report={status:'passed',version:manifest.version,checks,checkedAt:new Date().toISOString(),transport:'Actual local stdio MCP process',hostUI:'not tested; controller tests use simulated host context',stderr};
  if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));

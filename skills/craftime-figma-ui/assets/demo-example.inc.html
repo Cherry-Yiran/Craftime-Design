@@ -1,94 +1,382 @@
 <style>
-.ct-content { color:#0c1014; font:14px/1.5 "Open Sans",system-ui,sans-serif }
+.ct-content { color:#0C1014; font:14px/1.6 "Open Sans","PingFang SC","Noto Sans Thai","Hiragino Sans",system-ui,sans-serif }
 .ct-content * { box-sizing:border-box }
 .ct-content button { font:inherit; font-weight:600; cursor:pointer; padding:0 16px }
 .ct-content :focus-visible { outline:2px solid #FF6C00; outline-offset:2px }
-.reader { max-width:680px; margin:auto; padding:14px 20px 32px }
-.reader header { display:flex; align-items:center; justify-content:space-between; position:relative; gap:8px }
-.reader h1 { font-size:20px; margin:0 }
-.reader h2 { font-size:1.4em; margin:0 0 12px }
-.reader article { padding:28px 0; line-height:1.8 }
-.reader p { margin:0 0 16px; color:#3D4043 }
-.reader textarea { width:100%; font:inherit; padding:14px; display:block; resize:vertical; background:#F6F6F6; border:0; border-radius:16px; color:inherit }
-.reader footer { display:flex; align-items:center; justify-content:flex-end; gap:14px; margin-top:16px }
-.reader [data-ct-material=menu] { position:absolute; top:52px; right:0; width:180px; z-index:1; transform-origin:90% 0 }
+.reader { max-width:680px; margin:auto; padding:14px 20px 32px; position:relative }
+.reader header { display:flex; align-items:center; justify-content:space-between; position:relative; gap:10px; flex-wrap:wrap }
+.reader h1 { font-size:20px; line-height:1.4; margin:0; font-weight:700 }
+.reader h2 { font-size:1.35em; line-height:1.45; margin:0 0 10px; font-weight:600 }
+.reader .meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:12px 0 0; padding-bottom:14px; border-bottom:1px solid #F2F2F2; color:#6B6E70; font-size:13px; font-variant-numeric:tabular-nums }
+.reader .meta strong { color:#0C1014; font-weight:600 }
+.reader article { padding:20px 0; line-height:1.85 }
+.reader p { margin:0 0 14px; color:#3D4043 }
+.reader .state-panel { margin:20px 0; padding:24px 18px; border-radius:16px; background:#F6F6F6; text-align:center }
+.reader .state-panel h2 { font-size:16px; margin-bottom:6px }
+.reader .state-panel p { margin:0 0 14px; color:#6B6E70; font-size:13.5px }
+.reader textarea { width:100%; font:inherit; line-height:1.6; padding:14px; display:block; resize:vertical; background:#F6F6F6; border:0; border-radius:16px; color:#0C1014 }
+.reader footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px }
+.reader .actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px; margin-left:auto }
+.reader .status-msg { font-size:13px; color:#3D4043; min-height:20px }
+.reader .status-msg[data-tone="error"] { color:#FF2442 }
+.reader .secondary-btn { min-height:40px; border-radius:20px; border:0; background:#F6F6F6; color:#0C1014 }
+.reader .secondary-btn:hover { background:#EBEBEB }
+.reader [data-ct-material=menu] { position:absolute; top:48px; right:0; width:188px; z-index:4; transform-origin:90% 0 }
 .reader [data-ct-material=menu] button { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; border:0; background:none; color:inherit; border-radius:18px }
 .reader [aria-pressed=true]::after { content:"✓" }
 .reader [data-ct-material=menu] button:hover { background:#0c10140d }
+.reader .modal-mask { position:sticky; bottom:0; margin-top:16px; padding:16px; border-radius:20px; background:#F6F6F6; border:1px solid #F2F2F2 }
+.reader .modal-mask h3 { margin:0 0 6px; font-size:15px; line-height:1.45 }
+.reader .modal-mask p { margin:0 0 12px; font-size:13px; color:#6B6E70 }
+.reader .modal-card { padding:12px 14px; border-radius:12px; background:#FFFFFF; margin-bottom:12px; font-size:13px; color:#3D4043 }
+.reader .modal-card strong { display:block; color:#0C1014; margin-bottom:4px }
+.reader .modal-actions { display:flex; flex-wrap:wrap; gap:8px }
+.reader .modal-actions button { min-height:36px; border-radius:18px; border:1px solid #CECFD0; background:#FFFFFF; color:#0C1014; font-size:12.5px }
+.reader .modal-actions button.primary-sim { border-color:transparent; background:#FF6C00; color:#FFFFFF }
 [data-platform]:not([data-platform=ios]) .reader :is([data-ct-material=control],[data-ct-material=menu]) { border:1px solid #CECFD0 }
 </style>
 <script>
+/* ========== 数据与配置 ========== */
+const DEMO_CONFIG = {
+  articleId: 'maker-note-001',
+  authorNickname: 'Luna Craft', // 用户昵称保留原文，不随语言翻译
+  formalShareUrl: '', // 正式地址未提供时留空，不把演示网址做成正式二维码
+  scenarios: {
+    normal: { likes: 128, slotCap: 30, joined: 18, hasContent: true, error: false },
+    zero:   { likes: 0,   slotCap: 30, joined: 0,  hasContent: true, error: false },
+    empty:  { likes: 0,   slotCap: 30, joined: 0,  hasContent: false, error: false },
+    error:  { likes: 0,   slotCap: 30, joined: 0,  hasContent: false, error: true }
+  }
+};
+
+/* ========== 九语文案 ========== */
+const I18N = {
+  en: {
+    pageTitle: 'Maker Notes', textSize: 'Text size', sizes: ['Small','Default','Large'],
+    articleTitle: 'A light in the window',
+    p1: 'Before fitting the roof, I tucked a warm white LED behind the window frame. It lit the tiny teacup without showing the bulb.',
+    p2: 'Slide a slip of thin paper in front of the light until the shadows soften.',
+    likes: n => `${n} likes`, slots: (left, cap) => `${left}/${cap} workshop spots left`,
+    zeroHint: 'No likes or workshop sign-ups yet. Be the first to leave a note.',
+    emptyTitle: 'No maker notes yet', emptyBody: 'New craft journals will appear here once published.',
+    errorTitle: 'Unable to load note', errorBody: 'Check your connection and try loading this note again.', retry: 'Retry',
+    placeholder: 'Add a note', saveBtn: 'Save note', shareBtn: 'Post to Craftime',
+    savedMsg: 'Saved for this session',
+    shareTitle: 'Hand off to Craftime composer',
+    shareDesc: 'Simulated Craftime callback. Choose an outcome to verify UI feedback without real submission.',
+    shareCardMeta: (author, likes) => `${author} · ${likes} likes`,
+    simSuccess: 'Simulate posted', simCancel: 'Cancel', simFail: 'Simulate failure',
+    shareOk: 'Submitted to Craftime composer for user confirmation.',
+    shareCancelled: 'Posting cancelled. Your note was not submitted.',
+    shareFailed: 'Could not reach Craftime. Your note is kept—please retry.'
+  },
+  zh: {
+    pageTitle: '手作笔记', textSize: '字号', sizes: ['小','标准','大'],
+    articleTitle: '给小屋留一盏灯',
+    p1: '装上屋顶之前，我把暖白灯贴在了窗框背面。灯珠藏住了，桌上的小茶杯却刚好亮起来。',
+    p2: '试着把一小片薄纸夹在灯前，慢慢移动，直到窗上的影子柔和下来。',
+    likes: n => `${n} 获赞`, slots: (left, cap) => `剩余名额 ${left}/${cap}`,
+    zeroHint: '当前获赞与报名均为 0，欢迎写下第一条手作笔记。',
+    emptyTitle: '暂无手作笔记', emptyBody: '发布新的制作记录后，这里会展示完整内容。',
+    errorTitle: '数据获取失败', errorBody: '暂时无法加载笔记内容，请检查网络后重试。', retry: '重新加载',
+    placeholder: '写下你的想法', saveBtn: '保存笔记', shareBtn: '分享到 Craftime',
+    savedMsg: '本次预览已保存',
+    shareTitle: '交由 Craftime 打开编辑器',
+    shareDesc: '以下为本地模拟回调，用于验收成功、取消与失败反馈，不会触发真实发布。',
+    shareCardMeta: (author, likes) => `${author} · ${likes} 获赞`,
+    simSuccess: '模拟成功', simCancel: '取消', simFail: '模拟失败',
+    shareOk: '已交给 Craftime 打开编辑器，等待用户确认发布。',
+    shareCancelled: '已取消分享，内容未提交。',
+    shareFailed: '提交失败，已保留你的输入内容，可点击重试。'
+  },
+  nl: {
+    pageTitle: 'Maaknotities', textSize: 'Tekstgrootte', sizes: ['Klein','Standaard','Groot'],
+    articleTitle: 'Een lichtje bij het raam',
+    p1: 'Voordat ik het dak plaatste, verborg ik een warmwitte led achter het kozijn. Het verlichtte het theekopje zonder dat het lampje zichtbaar was.',
+    p2: 'Schuif een stukje dun papier voor het licht tot de schaduwen zachter worden.',
+    likes: n => `${n} likes`, slots: (left, cap) => `${left}/${cap} plekken vrij`,
+    zeroHint: 'Nog geen likes of aanmeldingen. Schrijf de eerste notitie.',
+    emptyTitle: 'Nog geen maaknotities', emptyBody: 'Nieuwe projectverslagen verschijnen hier zodra ze zijn gepubliceerd.',
+    errorTitle: 'Laden mislukt', errorBody: 'Kon de notitie niet ophalen. Probeer het opnieuw.', retry: 'Opnieuw proberen',
+    placeholder: 'Voeg een notitie toe', saveBtn: 'Notitie opslaan', shareBtn: 'Plaats op Craftime',
+    savedMsg: 'Opgeslagen voor deze sessie',
+    shareTitle: 'Overdragen aan Craftime-editor',
+    shareDesc: 'Gesimuleerde callback om succes, annuleren en fouten te testen zonder echte verzending.',
+    shareCardMeta: (author, likes) => `${author} · ${likes} likes`,
+    simSuccess: 'Simuleer succes', simCancel: 'Annuleren', simFail: 'Simuleer fout',
+    shareOk: 'Doorgestuurd naar de Craftime-editor ter bevestiging.',
+    shareCancelled: 'Plaatsen geannuleerd. Er is niets verzonden.',
+    shareFailed: 'Verbinding mislukt. Je invoer blijft bewaard—probeer opnieuw.'
+  },
+  fr: {
+    pageTitle: 'Carnets d’atelier', textSize: 'Taille du texte', sizes: ['Petit','Standard','Grand'],
+    articleTitle: 'Une lumière à la fenêtre',
+    p1: 'Avant de poser le toit, j’ai glissé une LED blanc chaud derrière l’encadrement. La petite tasse s’est illuminée sans révéler l’ampoule.',
+    p2: 'Faites glisser un fin papier devant la lumière jusqu’à adoucir les ombres.',
+    likes: n => `${n} mentions J’aime`, slots: (left, cap) => `${left}/${cap} places restantes`,
+    zeroHint: 'Aucun J’aime ni inscrit pour l’instant. Soyez le premier à noter.',
+    emptyTitle: 'Aucune note disponible', emptyBody: 'Les nouveaux carnets apparaîtront ici dès leur publication.',
+    errorTitle: 'Échec du chargement', errorBody: 'Impossible de charger cette note. Veuillez réessayer.', retry: 'Réessayer',
+    placeholder: 'Ajouter une note', saveBtn: 'Enregistrer', shareBtn: 'Publier sur Craftime',
+    savedMsg: 'Enregistré pour cette session',
+    shareTitle: 'Transmettre à l’éditeur Craftime',
+    shareDesc: 'Simulation locale pour vérifier succès, annulation et erreur sans publication réelle.',
+    shareCardMeta: (author, likes) => `${author} · ${likes} J’aime`,
+    simSuccess: 'Simuler le succès', simCancel: 'Annuler', simFail: 'Simuler un échec',
+    shareOk: 'Transmis à l’éditeur Craftime pour confirmation.',
+    shareCancelled: 'Publication annulée. Votre note n’a pas été envoyée.',
+    shareFailed: 'Échec de l’envoi. Votre saisie est conservée—réessayez.'
+  },
+  de: {
+    pageTitle: 'Werkstattnotizen', textSize: 'Schriftgröße', sizes: ['Klein','Standard','Groß'],
+    articleTitle: 'Ein Licht am Fenster',
+    p1: 'Vor dem Aufsetzen des Dachs habe ich eine warmweiße LED hinter dem Rahmen befestigt. Die kleine Tasse leuchtet, ohne dass die Lampe sichtbar ist.',
+    p2: 'Schiebe ein dünnes Papier vor das Licht, bis die Schatten weicher werden.',
+    likes: n => `${n} Gefällt mir`, slots: (left, cap) => `${left}/${cap} Plätze frei`,
+    zeroHint: 'Noch keine Bewertungen oder Anmeldungen. Hinterlasse die erste Notiz.',
+    emptyTitle: 'Noch keine Einträge', emptyBody: 'Neue Bastelberichte erscheinen hier nach der Veröffentlichung.',
+    errorTitle: 'Daten konnten nicht geladen werden', errorBody: 'Bitte prüfe deine Verbindung und versuche es erneut.', retry: 'Erneut laden',
+    placeholder: 'Notiz hinzufügen', saveBtn: 'Notiz speichern', shareBtn: 'Auf Craftime posten',
+    savedMsg: 'Für diese Sitzung gespeichert',
+    shareTitle: 'An Craftime-Editor übergeben',
+    shareDesc: 'Lokale Simulation für Erfolg, Abbruch und Fehler ohne echte Übermittlung.',
+    shareCardMeta: (author, likes) => `${author} · ${likes} Gefällt mir`,
+    simSuccess: 'Erfolg simulieren', simCancel: 'Abbrechen', simFail: 'Fehler simulieren',
+    shareOk: 'An den Craftime-Editor zur Bestätigung übergeben.',
+    shareCancelled: 'Veröffentlichen abgebrochen. Nichts wurde gesendet.',
+    shareFailed: 'Übermittlung fehlgeschlagen. Deine Eingabe bleibt erhalten—bitte erneut versuchen.'
+  },
+  es: {
+    pageTitle: 'Notas de taller', textSize: 'Tamaño', sizes: ['Pequeño','Normal','Grande'],
+    articleTitle: 'Una luz en la ventana',
+    p1: 'Antes de colocar el techo, escondí un LED blanco cálido detrás del marco. Iluminó la taza sin dejar ver la bombilla.',
+    p2: 'Desliza un papel fino delante de la luz hasta que las sombras se suavicen.',
+    likes: n => `${n} me gusta`, slots: (left, cap) => `${left}/${cap} plazas disponibles`,
+    zeroHint: 'Aún no hay me gusta ni inscritos. Escribe la primera nota.',
+    emptyTitle: 'Sin notas por ahora', emptyBody: 'Los nuevos cuadernos de proyecto aparecerán aquí al publicarse.',
+    errorTitle: 'No se pudo cargar', errorBody: 'No pudimos obtener los datos. Inténtalo de nuevo.', retry: 'Reintentar',
+    placeholder: 'Escribe una nota', saveBtn: 'Guardar nota', shareBtn: 'Publicar en Craftime',
+    savedMsg: 'Guardado en esta sesión',
+    shareTitle: 'Enviar al editor de Craftime',
+    shareDesc: 'Simulación local para probar éxito, cancelación y error sin envío real.',
+    shareCardMeta: (author, likes) => `${author} · ${likes} me gusta`,
+    simSuccess: 'Simular éxito', simCancel: 'Cancelar', simFail: 'Simular error',
+    shareOk: 'Enviado al editor de Craftime para confirmación del usuario.',
+    shareCancelled: 'Publicación cancelada. No se envió nada.',
+    shareFailed: 'Error al enviar. Tu texto sigue aquí—inténtalo de nuevo.'
+  },
+  it: {
+    pageTitle: 'Appunti creativi', textSize: 'Testo', sizes: ['Piccolo','Normale','Grande'],
+    articleTitle: 'Una luce alla finestra',
+    p1: 'Prima di montare il tetto ho nascosto un LED bianco caldo dietro la cornice. La tazzina si è illuminata senza mostrare la lampadina.',
+    p2: 'Fai scorrere un foglio sottile davanti alla luce finché le ombre si ammorbidiscono.',
+    likes: n => `${n} Mi piace`, slots: (left, cap) => `${left}/${cap} posti rimasti`,
+    zeroHint: 'Ancora nessun Mi piace o iscrizione. Scrivi il primo appunto.',
+    emptyTitle: 'Nessun appunto disponibile', emptyBody: 'I nuovi diari di lavoro appariranno qui una volta pubblicati.',
+    errorTitle: 'Caricamento non riuscito', errorBody: 'Impossibile caricare i dati. Riprova tra poco.', retry: 'Riprova',
+    placeholder: 'Aggiungi una nota', saveBtn: 'Salva nota', shareBtn: 'Pubblica su Craftime',
+    savedMsg: 'Salvato per questa sessione',
+    shareTitle: 'Passa all’editor Craftime',
+    shareDesc: 'Simulazione locale per verificare successo, annullamento ed errore senza invio reale.',
+    shareCardMeta: (author, likes) => `${author} · ${likes} Mi piace`,
+    simSuccess: 'Simula successo', simCancel: 'Annulla', simFail: 'Simula errore',
+    shareOk: 'Inviato all’editor Craftime in attesa di conferma.',
+    shareCancelled: 'Pubblicazione annullata. Nessun dato inviato.',
+    shareFailed: 'Invio non riuscito. Il testo è stato mantenuto—riprova.'
+  },
+  ja: {
+    pageTitle: 'クラフトノート', textSize: '文字サイズ', sizes: ['小','標準','大'],
+    articleTitle: '窓辺の小さな灯り',
+    p1: '屋根を取り付ける前に、窓枠の裏側へ電球色のLEDを仕込みました。光源を見せずにテーブルの小さなカップだけを照らせます。',
+    p2: '光の手前に薄い紙を挟み、影がやわらかくなる位置まで少しずつ動かしてみてください。',
+    likes: n => `いいね ${n}`, slots: (left, cap) => `残り枠 ${left}/${cap}`,
+    zeroHint: 'いいね・参加枠の記録はまだ 0 件です。最初のメモを残してみましょう。',
+    emptyTitle: 'まだノートがありません', emptyBody: '新しい制作記録が公開されると、ここに表示されます。',
+    errorTitle: '読み込みに失敗しました', errorBody: 'データを取得できませんでした。通信環境を確認して再試行してください。', retry: '再読み込み',
+    placeholder: 'メモを入力', saveBtn: 'メモを保存', shareBtn: 'Craftimeに投稿',
+    savedMsg: 'このプレビューに保存しました',
+    shareTitle: 'Craftimeエディターへ引き継ぎ',
+    shareDesc: '実送信を行わずに成功・キャンセル・失敗の表示を確認するシミュレーションです。',
+    shareCardMeta: (author, likes) => `${author} · いいね ${likes}`,
+    simSuccess: '成功をシミュレート', simCancel: 'キャンセル', simFail: '失敗をシミュレート',
+    shareOk: 'Craftimeエディターへ渡しました。ユーザー確認後に公開されます。',
+    shareCancelled: '投稿をキャンセルしました。送信は行われていません。',
+    shareFailed: '送信に失敗しました。入力内容は保持されています。もう一度お試しください。'
+  },
+  th: {
+    pageTitle: 'บันทึกงานฝีมือ', textSize: 'ขนาดตัวอักษร', sizes: ['เล็ก','มาตรฐาน','ใหญ่'],
+    articleTitle: 'แสงไฟริมหน้าต่าง',
+    p1: 'ก่อนติดตั้งหลังคา ฉันซ่อนหลอด LED แสงอุ่นไว้ด้านหลังกรอบหน้าต่าง ช่วยให้ถ้วยชาบนโต๊ะสว่างขึ้นโดยไม่เห็นตัวหลอดไฟ',
+    p2: 'ลองสอดกระดาษบางไว้หน้าหลอดไฟแล้วค่อยๆ ขยับ จนเงาที่ตกกระทบนุ่มนวลลง',
+    likes: n => `${n} ถูกใจ`, slots: (left, cap) => `เหลือสิทธิ์ ${left}/${cap}`,
+    zeroHint: 'ยังไม่มีการถูกใจหรือผู้สมัคร ลองเขียนบันทึกแรกของคุณได้เลย',
+    emptyTitle: 'ยังไม่มีบันทึกงานฝีมือ', emptyBody: 'เมื่อเผยแพร่บันทึกใหม่ เนื้อหาจะแสดงที่นี่',
+    errorTitle: 'โหลดข้อมูลไม่สำเร็จ', errorBody: 'ไม่สามารถดึงข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง', retry: 'ลองใหม่',
+    placeholder: 'เพิ่มบันทึกของคุณ', saveBtn: 'บันทึกโน้ต', shareBtn: 'โพสต์ไปยัง Craftime',
+    savedMsg: 'บันทึกไว้ในรอบแสดงตัวอย่างแล้ว',
+    shareTitle: 'ส่งต่อให้หน้าสร้างโพสต์ Craftime',
+    shareDesc: 'จำลองผลลัพธ์สำเร็จ ยกเลิก และล้มเหลวในเครื่องโดยไม่ส่งข้อมูลจริง',
+    shareCardMeta: (author, likes) => `${author} · ${likes} ถูกใจ`,
+    simSuccess: 'จำลองสำเร็จ', simCancel: 'ยกเลิก', simFail: 'จำลองล้มเหลว',
+    shareOk: 'ส่งไปยังหน้าสร้างโพสต์ Craftime เพื่อรอผู้ใช้ยืนยันแล้ว',
+    shareCancelled: 'ยกเลิกการโพสต์แล้ว ยังไม่มีการส่งข้อมูล',
+    shareFailed: 'เชื่อมต่อไม่สำเร็จ ระบบเก็บข้อความของคุณไว้แล้ว ลองใหม่อีกครั้ง'
+  }
+};
+
+/* ========== 业务操作 ========== */
+const BUSINESS_ACTIONS = {
+  saveNote: '点击「保存笔记」触发，传递 { articleId, noteText, lang }；成功显示已保存提示，失败保留用户输入并允许重试。',
+  publishSharePost: '点击「分享到 Craftime」触发，传递 { articleId, title, summary, likes, noteText, lang } 交由 Craftime 打开编辑器并由用户确认发布；取消不显示成功，失败保留输入并允许重试。',
+  reloadArticle: '加载失败态点击「重试」触发，传递 { articleId, lang } 重新拉取笔记数据；成功恢复正常视图，失败维持错误提示与重试按钮。'
+};
+
 CraftimeDemo({
   name:'阅读', key:'reader-example',
+  scenarios:[
+    {id:'normal', label:'正常数据'},
+    {id:'zero', label:'零值'},
+    {id:'empty', label:'空数据'},
+    {id:'error', label:'加载失败'}
+  ],
   states:[
     {id:'standard', group:'阅读', label:'标准字号', tag:'默认', keywords:'normal default'},
     {id:'sizes', group:'阅读', label:'字号选择', tag:'菜单', modal:true, keywords:'弹窗 size menu'},
     {id:'small', group:'阅读', label:'小号正文', tag:'小', keywords:'small'},
     {id:'large', group:'阅读', label:'大号正文', tag:'大', keywords:'large'},
     {id:'editing', group:'笔记', label:'编辑笔记', tag:'输入', keywords:'edit'},
-    {id:'saved', group:'笔记', label:'笔记已保存', tag:'成功', keywords:'save success'}
+    {id:'saved', group:'笔记', label:'笔记已保存', tag:'成功', keywords:'save success'},
+    {id:'share', group:'业务回调', label:'分享至 Craftime', tag:'浮层', modal:true, keywords:'post callback share'}
   ],
   mount(page) {
     const {root} = page
     root.innerHTML = `<div class="reader">
       <header><h1></h1><button type="button" data-ct-material="control" aria-expanded="false"></button>
-        <div data-ct-material="menu" hidden><button></button><button></button><button></button></div>
+        <div data-ct-material="menu" hidden><button type="button"></button><button type="button"></button><button type="button"></button></div>
       </header>
+      <div class="meta"></div>
+      <div class="state-panel" hidden><h2></h2><p></p><button type="button" class="secondary-btn" hidden></button></div>
       <article><h2></h2><p></p><p></p></article>
       <textarea rows="3"></textarea>
-      <footer><span role="status"></span><button data-ct-material="primary"></button></footer>
+      <footer>
+        <span class="status-msg" role="status"></span>
+        <div class="actions">
+          <button type="button" class="secondary-btn" data-action="share"></button>
+          <button type="button" data-ct-material="primary" data-action="save"></button>
+        </div>
+      </footer>
+      <section class="modal-mask" hidden aria-live="polite">
+        <h3></h3><p></p>
+        <div class="modal-card"><strong></strong><span></span></div>
+        <div class="modal-actions">
+          <button type="button" class="primary-sim" data-sim="ok"></button>
+          <button type="button" data-sim="cancel"></button>
+          <button type="button" data-sim="fail"></button>
+        </div>
+      </section>
     </div>`
     const find = s => root.querySelector(s)
     const trigger = find('header button'), menu = find('[data-ct-material=menu]')
-    const note = find('textarea'), save = find('footer button')
-    let selected = 1, saved = false
-    function translate() {
-      const zh = page.lang === 'zh-CN'
-      find('h1').textContent = zh ? '手作笔记' : 'Maker notes'
-      trigger.textContent = zh ? '字号' : 'Text size'
-      find('h2').textContent = zh ? '给小屋留一盏灯' : 'A light in the window'
-      find('p').textContent = zh ? '装上屋顶之前，我把暖白灯贴在了窗框背面。灯珠藏住了，桌上的小茶杯却刚好亮起来。' : 'Before fitting the roof, I tucked a warm white LED behind the window frame. It lit the tiny teacup without showing the bulb.'
-      find('p + p').textContent = zh ? '试着把一小片薄纸夹在灯前，慢慢移动，直到窗上的影子柔和下来。' : 'Slide a slip of thin paper in front of the light until the shadows soften.'
+    const meta = find('.meta'), panel = find('.state-panel'), article = find('article')
+    const note = find('textarea'), status = find('[role=status]')
+    const shareBtn = find('[data-action=share]'), saveBtn = find('[data-action=save]')
+    const modal = find('.modal-mask')
+    let selected = 1, statusKind = '', shareOpen = false
+    const sizes = ['small','standard','large']
+
+    function copy() { return I18N[page.lang] || I18N.en }
+    function data() { return DEMO_CONFIG.scenarios[page.scenario] || DEMO_CONFIG.scenarios.normal }
+
+    function render() {
+      const t = copy(), d = data()
+      const left = Math.max(0, d.slotCap - d.joined)
+      find('h1').textContent = t.pageTitle
+      trigger.textContent = t.textSize
       ;[...menu.children].forEach((b,i) => {
-        b.textContent = (zh ? ['小','标准','大'] : ['Small','Default','Large'])[i]
+        b.textContent = t.sizes[i]
         b.setAttribute('aria-pressed', String(i === selected))
       })
-      find('article').style.fontSize = [14,16,20][selected] + 'px'
-      note.placeholder = zh ? '写下你的想法' : 'Add a note'
-      note.setAttribute('aria-label', note.placeholder)
-      save.textContent = zh ? '保存笔记' : 'Save note'
-      find('[role=status]').textContent = saved ? (zh ? '本次预览已保存' : 'Saved for this session') : ''
+      article.style.fontSize = [14,16,20][selected] + 'px'
+      meta.innerHTML = `<strong>${DEMO_CONFIG.authorNickname}</strong><span>${t.likes(d.likes)}</span><span>${t.slots(left, d.slotCap)}</span>`
+      meta.hidden = d.error || !d.hasContent
+      article.hidden = d.error || !d.hasContent
+      if (d.error) {
+        panel.hidden = false
+        panel.querySelector('h2').textContent = t.errorTitle
+        panel.querySelector('p').textContent = t.errorBody
+        const retry = panel.querySelector('button')
+        retry.hidden = false
+        retry.textContent = t.retry
+      } else if (!d.hasContent) {
+        panel.hidden = false
+        panel.querySelector('h2').textContent = t.emptyTitle
+        panel.querySelector('p').textContent = t.emptyBody
+        panel.querySelector('button').hidden = true
+      } else {
+        panel.hidden = true
+        article.querySelector('h2').textContent = t.articleTitle
+        article.querySelector('p').textContent = t.p1
+        article.querySelector('p + p').textContent = d.likes === 0 ? t.zeroHint : t.p2
+      }
+      note.placeholder = t.placeholder
+      note.setAttribute('aria-label', t.placeholder)
+      saveBtn.textContent = t.saveBtn
+      shareBtn.textContent = t.shareBtn
+      status.dataset.tone = statusKind === 'fail' ? 'error' : ''
+      status.textContent = statusKind === 'saved' ? t.savedMsg
+        : statusKind === 'ok' ? t.shareOk
+        : statusKind === 'cancel' ? t.shareCancelled
+        : statusKind === 'fail' ? t.shareFailed : ''
+      modal.hidden = !shareOpen
+      modal.querySelector('h3').textContent = t.shareTitle
+      modal.querySelector('p').textContent = t.shareDesc
+      modal.querySelector('.modal-card strong').textContent = t.articleTitle
+      modal.querySelector('.modal-card span').textContent =
+        t.shareCardMeta(DEMO_CONFIG.authorNickname, d.likes) + (note.value.trim() ? ' · ' + note.value.trim() : '')
+      modal.querySelector('[data-sim=ok]').textContent = t.simSuccess
+      modal.querySelector('[data-sim=cancel]').textContent = t.simCancel
+      modal.querySelector('[data-sim=fail]').textContent = t.simFail
     }
-    function open(value) {
+
+    function openMenu(value) {
       menu.hidden = !value
       trigger.setAttribute('aria-expanded', String(value))
     }
-    const sizes = ['small','standard','large']
-    const report = () => page.reportState(!menu.hidden ? 'sizes' : saved ? 'saved' :
-      root.contains(document.activeElement) && document.activeElement === note ? 'editing' : sizes[selected])
+    const report = () => page.reportState(
+      shareOpen ? 'share' : !menu.hidden ? 'sizes' : statusKind === 'saved' ? 'saved' :
+      root.contains(document.activeElement) && document.activeElement === note ? 'editing' : sizes[selected]
+    )
     function onState(id) {
       if (sizes.includes(id)) selected = sizes.indexOf(id)
-      saved = id === 'saved'
-      open(id === 'sizes')
-      translate()
+      statusKind = id === 'saved' ? 'saved' : ''
+      shareOpen = id === 'share'
+      openMenu(id === 'sizes')
+      render()
       if (id === 'editing') note.focus()
       else root.scrollTop = 0
     }
-    trigger.onclick = () => { open(menu.hidden); report() }
+    trigger.onclick = () => { shareOpen = false; openMenu(menu.hidden); render(); report() }
     ;[...menu.children].forEach((b,i) => b.onclick = () => {
       onState(sizes[i])
       trigger.focus()
       report()
     })
+    panel.querySelector('button').onclick = () => page.setScenario('normal')
     root.onkeydown = e => {
-      if (e.key === 'Escape' && !menu.hidden) { open(false); trigger.focus(); report() }
+      if (e.key === 'Escape' && (!menu.hidden || shareOpen)) {
+        openMenu(false); shareOpen = false; render(); trigger.focus(); report()
+      }
     }
-    root.onpointerdown = e => { if (!e.target.closest('header')) { open(false); report() } }
-    note.onfocus = () => { open(false); saved = false; translate(); report() }
-    save.onclick = () => { saved = true; translate(); report() }
-    note.oninput = () => { saved = false; translate(); report() }
-    translate()
-    return {onLanguage:translate, onState}
+    root.onpointerdown = e => { if (!e.target.closest('header') && !menu.hidden) { openMenu(false); report() } }
+    note.onfocus = () => { openMenu(false); shareOpen = false; statusKind = ''; render(); report() }
+    note.oninput = () => { statusKind = ''; render(); report() }
+    saveBtn.onclick = () => { openMenu(false); shareOpen = false; statusKind = 'saved'; render(); report() }
+    shareBtn.onclick = () => { openMenu(false); shareOpen = true; render(); report() }
+    modal.querySelector('[data-sim=ok]').onclick = () => { shareOpen = false; statusKind = 'ok'; render(); report() }
+    modal.querySelector('[data-sim=cancel]').onclick = () => { shareOpen = false; statusKind = 'cancel'; render(); report() }
+    modal.querySelector('[data-sim=fail]').onclick = () => { shareOpen = false; statusKind = 'fail'; render(); report() }
+    render()
+    return {onLanguage:render, onScenario:render, onState, actions:BUSINESS_ACTIONS}
   }
 })
 </script>
