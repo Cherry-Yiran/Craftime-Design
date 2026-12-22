@@ -1,6 +1,6 @@
 {
   "name": "craftime-design",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Craftime 页面设计、三端九语单文件交互演示与 Figma 评审。",
   "mcpServers": {
     "craftime-design": {

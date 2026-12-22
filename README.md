@@ -2,7 +2,7 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端九语单文件交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.6.0**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端九语单文件交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.6.1**。
 
 [Vibe Coding 单文件交付 V3.0](skills/craftime-figma-ui/references/vibe-coding-delivery.md) · [页面设计与创新](skills/craftime-figma-ui/references/design-decisions.md#页面设计与创新) · [页面状态目录](skills/craftime-figma-ui/references/requirement-demo.md#页面状态) · [需求演示规范](skills/craftime-figma-ui/references/requirement-demo.md) · [手机外壳与液态玻璃](skills/craftime-figma-ui/references/mobile-preview.md) · [演示模板](skills/craftime-figma-ui/assets/demo-shell.html)
 
@@ -46,7 +46,7 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 
 | 能力 | 作用 |
 | --- | --- |
-| 单文件交互演示（V3.0） | 生成单个离线 HTML，内联全部素材、九语文案（`?lang=` 默认 `en`）、集中「数据与配置」（正常/零值/空/失败场景）与「业务操作」标注，直接衔接研发回调 |
+| 单文件交互演示（V3.0） | 生成单个离线 HTML，尽量内联全部素材（确需远程加载优先海外/全球加速源且失败不阻塞浏览）、九语文案（`?lang=` 默认 `en`）、集中「数据与配置」（正常/零值/空/失败场景）与「业务操作」标注，直接衔接研发回调 |
 | 页面设计 | 根据相关规范选择文字、颜色和组件，组织页面内容 |
 | 样式优化 | 改善主次、留白、信息密度和图标辨识，保留未要求修改的内容 |
 | 设计评审 | 核对属性、引用与截图，区分规范偏差、建议和待验证项 |
@@ -217,6 +217,6 @@ node tests/mcp-integration.mjs
 3. 分别在两个完整候选包中运行上方测试。从其中一端执行 `node scripts/check-spec-sync.mjs /path/to/other-package`。缺失、新增、内容不同或版本不符时先解决差异，禁止分别生成清单来掩盖不同。
 4. 发布后重新读取账号插件和 GitHub 提交，按相同清单逐项比对，并单独确认当前宿主返回的版本与工作流。比对失败时记录未同步的文件及发布状态。
 
-v0.6.0 通过 108 项单元测试和 22 项本地 stdio MCP 集成检查，覆盖 Vibe Coding 单文件九语交付与数据场景切换、嵌套圆角、配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
+v0.6.1 通过 108 项单元测试和 22 项本地 stdio MCP 集成检查，覆盖 Vibe Coding 单文件九语交付、数据场景切换与海外远程资源约束、嵌套圆角、配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。

@@ -41,6 +41,7 @@ const DEMO_CONFIG = {
   articleId: 'maker-note-001',
   authorNickname: 'Luna Craft', // 用户昵称保留原文，不随语言翻译
   formalShareUrl: '', // 正式地址未提供时留空，不把演示网址做成正式二维码
+  remoteAudioUrl: '', // 确需在线加载音乐/视频等远程资源时优先使用海外托管或全球加速地址，避免仅中国大陆可顺畅访问的链接，并保证加载失败不影响浏览
   scenarios: {
     normal: { likes: 128, slotCap: 30, joined: 18, hasContent: true, error: false },
     zero:   { likes: 0,   slotCap: 30, joined: 0,  hasContent: true, error: false },

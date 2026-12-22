@@ -25,7 +25,7 @@
     }
   },
   "name": "craftime-design",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "按 Craftime 规范设计页面、制作三端九语单文件交互演示、评审 Figma 并维护规范索引。",
   "author": {
     "name": "黑芝麻",

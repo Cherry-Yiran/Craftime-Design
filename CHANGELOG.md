@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.6.1 · 2026-12-22
+
+- 同步《Craftime Vibe Coding 单文件交付规范 V3.0》最新调整，新增第 4 节「远程资源优先选用海外来源」并将「交付前自检」顺延为第 5 节：能内联的素材尽量随单文件交付；确需在线加载图片、字体、音乐、视频等远程资源时优先使用海外托管或全球加速地址，避免仅中国大陆访问顺畅的链接，交付前用海外网络试播并确保加载失败时不阻塞页面浏览。
+- 同步更新 `SKILL.md`、`requirement-demo.md`、`craftime-review/SKILL.md`、可运行示例配置及 MCP 集成校验。
+
 ## 0.6.0 · 2026-12-22
 
 - 纳入《Craftime Vibe Coding 单文件交付规范 V3.0》（`references/vibe-coding-delivery.md`），贯通「Vibe Coding 制作完整 Demo → 产品验收 UI 和交互 → 研发接入数据和业务回调 → 测试验收上线」协作链路。
