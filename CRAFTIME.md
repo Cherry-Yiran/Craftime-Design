@@ -4,7 +4,7 @@
 
 先读 [跨 Agent 执行方式](skills/craftime-figma-ui/references/host-compatibility.md)，再按当前任务读取一个入口：
 
-- 做需求、组件/工具/表单/看板/运营活动或迭代原型时，直接走[设计入口](skills/craftime-figma-ui/SKILL.md)中的[三端演示流程](skills/craftime-figma-ui/references/requirement-demo.md)与[Vibe Coding 单文件交付规范 V3.0](skills/craftime-figma-ui/references/vibe-coding-delivery.md)，无需单选技能。
+- 做需求、组件/工具/表单/看板/运营活动或迭代原型时，直接走[设计入口](skills/craftime-figma-ui/SKILL.md)中的[三端演示流程](skills/craftime-figma-ui/references/requirement-demo.md)与[Vibe Coding 单文件交付规范 V3.2](skills/craftime-figma-ui/references/vibe-coding-delivery.md)，无需单选技能。
 - 设计/优化页面：[craftime-figma-ui](skills/craftime-figma-ui/SKILL.md)
 - 只读评审：[craftime-review](skills/craftime-review/SKILL.md)
 - 检查连接：[craftime-setup](skills/craftime-setup/SKILL.md)

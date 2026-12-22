@@ -9,7 +9,9 @@
 .reader h2 { font-size:1.35em; line-height:1.45; margin:0 0 10px; font-weight:600 }
 .reader .meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:12px 0 0; padding-bottom:14px; border-bottom:1px solid #F2F2F2; color:#6B6E70; font-size:13px; font-variant-numeric:tabular-nums }
 .reader .meta strong { color:#0C1014; font-weight:600 }
-.reader article { padding:20px 0; line-height:1.85 }
+.reader .tag-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px }
+.reader .tag-chip { padding:2px 10px; border-radius:999px; background:#F6F6F6; color:#3D4043; font-size:12px; font-weight:400 }
+.reader article { padding:18px 0 20px; line-height:1.85 }
 .reader p { margin:0 0 14px; color:#3D4043 }
 .reader .state-panel { margin:20px 0; padding:24px 18px; border-radius:16px; background:#F6F6F6; text-align:center }
 .reader .state-panel h2 { font-size:16px; margin-bottom:6px }
@@ -36,17 +38,17 @@
 [data-platform]:not([data-platform=ios]) .reader :is([data-ct-material=control],[data-ct-material=menu]) { border:1px solid #CECFD0 }
 </style>
 <script>
-/* ========== 数据与配置 ========== */
+/* ========== 数据与配置（统一 snake_case，对齐 Go 后端结构，区分 null / 0 / [] / ""） ========== */
 const DEMO_CONFIG = {
-  articleId: 'maker-note-001',
-  authorNickname: 'Luna Craft', // 用户昵称保留原文，不随语言翻译
-  formalShareUrl: '', // 正式地址未提供时留空，不把演示网址做成正式二维码
-  remoteAudioUrl: '', // 确需在线加载音乐/视频等远程资源时优先使用海外托管或全球加速地址，避免仅中国大陆可顺畅访问的链接，并保证加载失败不影响浏览
+  article_id: 'maker-note-001',
+  author_nickname: 'Luna Craft', // 用户昵称保留原文，不随语言翻译
+  formal_share_url: '', // 空字符串 ""：正式地址未提供时留空，不把演示网址做成正式二维码
+  remote_audio_url: '', // 空字符串 ""：确需在线加载音乐/视频等远程资源时优先使用海外托管或全球加速地址，避免仅中国大陆可顺畅访问的链接，并保证加载失败不影响浏览
   scenarios: {
-    normal: { likes: 128, slotCap: 30, joined: 18, hasContent: true, error: false },
-    zero:   { likes: 0,   slotCap: 30, joined: 0,  hasContent: true, error: false },
-    empty:  { likes: 0,   slotCap: 30, joined: 0,  hasContent: false, error: false },
-    error:  { likes: 0,   slotCap: 30, joined: 0,  hasContent: false, error: true }
+    normal: { like_count: 128, slot_cap: 30, joined_count: 18, tags: ['LED', 'Miniature'], has_content: true, load_error: false },
+    zero:   { like_count: 0,   slot_cap: 30, joined_count: 0,  tags: [],                   has_content: true, load_error: false },
+    empty:  { like_count: null, slot_cap: 30, joined_count: null, tags: [],                has_content: false, load_error: false },
+    error:  { like_count: null, slot_cap: 30, joined_count: null, tags: [],                has_content: false, load_error: true }
   }
 };
 
@@ -58,6 +60,7 @@ const I18N = {
     p1: 'Before fitting the roof, I tucked a warm white LED behind the window frame. It lit the tiny teacup without showing the bulb.',
     p2: 'Slide a slip of thin paper in front of the light until the shadows soften.',
     likes: n => `${n} likes`, slots: (left, cap) => `${left}/${cap} workshop spots left`,
+    noData: 'No data yet',
     zeroHint: 'No likes or workshop sign-ups yet. Be the first to leave a note.',
     emptyTitle: 'No maker notes yet', emptyBody: 'New craft journals will appear here once published.',
     errorTitle: 'Unable to load note', errorBody: 'Check your connection and try loading this note again.', retry: 'Retry',
@@ -65,7 +68,7 @@ const I18N = {
     savedMsg: 'Saved for this session',
     shareTitle: 'Hand off to Craftime composer',
     shareDesc: 'Simulated Craftime callback. Choose an outcome to verify UI feedback without real submission.',
-    shareCardMeta: (author, likes) => `${author} · ${likes} likes`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: 'Simulate posted', simCancel: 'Cancel', simFail: 'Simulate failure',
     shareOk: 'Submitted to Craftime composer for user confirmation.',
     shareCancelled: 'Posting cancelled. Your note was not submitted.',
@@ -77,6 +80,7 @@ const I18N = {
     p1: '装上屋顶之前，我把暖白灯贴在了窗框背面。灯珠藏住了，桌上的小茶杯却刚好亮起来。',
     p2: '试着把一小片薄纸夹在灯前，慢慢移动，直到窗上的影子柔和下来。',
     likes: n => `${n} 获赞`, slots: (left, cap) => `剩余名额 ${left}/${cap}`,
+    noData: '暂无数据',
     zeroHint: '当前获赞与报名均为 0，欢迎写下第一条手作笔记。',
     emptyTitle: '暂无手作笔记', emptyBody: '发布新的制作记录后，这里会展示完整内容。',
     errorTitle: '数据获取失败', errorBody: '暂时无法加载笔记内容，请检查网络后重试。', retry: '重新加载',
@@ -84,7 +88,7 @@ const I18N = {
     savedMsg: '本次预览已保存',
     shareTitle: '交由 Craftime 打开编辑器',
     shareDesc: '以下为本地模拟回调，用于验收成功、取消与失败反馈，不会触发真实发布。',
-    shareCardMeta: (author, likes) => `${author} · ${likes} 获赞`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: '模拟成功', simCancel: '取消', simFail: '模拟失败',
     shareOk: '已交给 Craftime 打开编辑器，等待用户确认发布。',
     shareCancelled: '已取消分享，内容未提交。',
@@ -96,6 +100,7 @@ const I18N = {
     p1: 'Voordat ik het dak plaatste, verborg ik een warmwitte led achter het kozijn. Het verlichtte het theekopje zonder dat het lampje zichtbaar was.',
     p2: 'Schuif een stukje dun papier voor het licht tot de schaduwen zachter worden.',
     likes: n => `${n} likes`, slots: (left, cap) => `${left}/${cap} plekken vrij`,
+    noData: 'Geen gegevens',
     zeroHint: 'Nog geen likes of aanmeldingen. Schrijf de eerste notitie.',
     emptyTitle: 'Nog geen maaknotities', emptyBody: 'Nieuwe projectverslagen verschijnen hier zodra ze zijn gepubliceerd.',
     errorTitle: 'Laden mislukt', errorBody: 'Kon de notitie niet ophalen. Probeer het opnieuw.', retry: 'Opnieuw proberen',
@@ -103,7 +108,7 @@ const I18N = {
     savedMsg: 'Opgeslagen voor deze sessie',
     shareTitle: 'Overdragen aan Craftime-editor',
     shareDesc: 'Gesimuleerde callback om succes, annuleren en fouten te testen zonder echte verzending.',
-    shareCardMeta: (author, likes) => `${author} · ${likes} likes`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: 'Simuleer succes', simCancel: 'Annuleren', simFail: 'Simuleer fout',
     shareOk: 'Doorgestuurd naar de Craftime-editor ter bevestiging.',
     shareCancelled: 'Plaatsen geannuleerd. Er is niets verzonden.',
@@ -115,6 +120,7 @@ const I18N = {
     p1: 'Avant de poser le toit, j’ai glissé une LED blanc chaud derrière l’encadrement. La petite tasse s’est illuminée sans révéler l’ampoule.',
     p2: 'Faites glisser un fin papier devant la lumière jusqu’à adoucir les ombres.',
     likes: n => `${n} mentions J’aime`, slots: (left, cap) => `${left}/${cap} places restantes`,
+    noData: 'Aucune donnée',
     zeroHint: 'Aucun J’aime ni inscrit pour l’instant. Soyez le premier à noter.',
     emptyTitle: 'Aucune note disponible', emptyBody: 'Les nouveaux carnets apparaîtront ici dès leur publication.',
     errorTitle: 'Échec du chargement', errorBody: 'Impossible de charger cette note. Veuillez réessayer.', retry: 'Réessayer',
@@ -122,7 +128,7 @@ const I18N = {
     savedMsg: 'Enregistré pour cette session',
     shareTitle: 'Transmettre à l’éditeur Craftime',
     shareDesc: 'Simulation locale pour vérifier succès, annulation et erreur sans publication réelle.',
-    shareCardMeta: (author, likes) => `${author} · ${likes} J’aime`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: 'Simuler le succès', simCancel: 'Annuler', simFail: 'Simuler un échec',
     shareOk: 'Transmis à l’éditeur Craftime pour confirmation.',
     shareCancelled: 'Publication annulée. Votre note n’a pas été envoyée.',
@@ -134,6 +140,7 @@ const I18N = {
     p1: 'Vor dem Aufsetzen des Dachs habe ich eine warmweiße LED hinter dem Rahmen befestigt. Die kleine Tasse leuchtet, ohne dass die Lampe sichtbar ist.',
     p2: 'Schiebe ein dünnes Papier vor das Licht, bis die Schatten weicher werden.',
     likes: n => `${n} Gefällt mir`, slots: (left, cap) => `${left}/${cap} Plätze frei`,
+    noData: 'Keine Daten',
     zeroHint: 'Noch keine Bewertungen oder Anmeldungen. Hinterlasse die erste Notiz.',
     emptyTitle: 'Noch keine Einträge', emptyBody: 'Neue Bastelberichte erscheinen hier nach der Veröffentlichung.',
     errorTitle: 'Daten konnten nicht geladen werden', errorBody: 'Bitte prüfe deine Verbindung und versuche es erneut.', retry: 'Erneut laden',
@@ -141,7 +148,7 @@ const I18N = {
     savedMsg: 'Für diese Sitzung gespeichert',
     shareTitle: 'An Craftime-Editor übergeben',
     shareDesc: 'Lokale Simulation für Erfolg, Abbruch und Fehler ohne echte Übermittlung.',
-    shareCardMeta: (author, likes) => `${author} · ${likes} Gefällt mir`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: 'Erfolg simulieren', simCancel: 'Abbrechen', simFail: 'Fehler simulieren',
     shareOk: 'An den Craftime-Editor zur Bestätigung übergeben.',
     shareCancelled: 'Veröffentlichen abgebrochen. Nichts wurde gesendet.',
@@ -153,6 +160,7 @@ const I18N = {
     p1: 'Antes de colocar el techo, escondí un LED blanco cálido detrás del marco. Iluminó la taza sin dejar ver la bombilla.',
     p2: 'Desliza un papel fino delante de la luz hasta que las sombras se suavicen.',
     likes: n => `${n} me gusta`, slots: (left, cap) => `${left}/${cap} plazas disponibles`,
+    noData: 'Sin datos',
     zeroHint: 'Aún no hay me gusta ni inscritos. Escribe la primera nota.',
     emptyTitle: 'Sin notas por ahora', emptyBody: 'Los nuevos cuadernos de proyecto aparecerán aquí al publicarse.',
     errorTitle: 'No se pudo cargar', errorBody: 'No pudimos obtener los datos. Inténtalo de nuevo.', retry: 'Reintentar',
@@ -160,7 +168,7 @@ const I18N = {
     savedMsg: 'Guardado en esta sesión',
     shareTitle: 'Enviar al editor de Craftime',
     shareDesc: 'Simulación local para probar éxito, cancelación y error sin envío real.',
-    shareCardMeta: (author, likes) => `${author} · ${likes} me gusta`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: 'Simular éxito', simCancel: 'Cancelar', simFail: 'Simular error',
     shareOk: 'Enviado al editor de Craftime para confirmación del usuario.',
     shareCancelled: 'Publicación cancelada. No se envió nada.',
@@ -172,6 +180,7 @@ const I18N = {
     p1: 'Prima di montare il tetto ho nascosto un LED bianco caldo dietro la cornice. La tazzina si è illuminata senza mostrare la lampadina.',
     p2: 'Fai scorrere un foglio sottile davanti alla luce finché le ombre si ammorbidiscono.',
     likes: n => `${n} Mi piace`, slots: (left, cap) => `${left}/${cap} posti rimasti`,
+    noData: 'Nessun dato',
     zeroHint: 'Ancora nessun Mi piace o iscrizione. Scrivi il primo appunto.',
     emptyTitle: 'Nessun appunto disponibile', emptyBody: 'I nuovi diari di lavoro appariranno qui una volta pubblicati.',
     errorTitle: 'Caricamento non riuscito', errorBody: 'Impossibile caricare i dati. Riprova tra poco.', retry: 'Riprova',
@@ -179,7 +188,7 @@ const I18N = {
     savedMsg: 'Salvato per questa sessione',
     shareTitle: 'Passa all’editor Craftime',
     shareDesc: 'Simulazione locale per verificare successo, annullamento ed errore senza invio reale.',
-    shareCardMeta: (author, likes) => `${author} · ${likes} Mi piace`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: 'Simula successo', simCancel: 'Annulla', simFail: 'Simula errore',
     shareOk: 'Inviato all’editor Craftime in attesa di conferma.',
     shareCancelled: 'Pubblicazione annullata. Nessun dato inviato.',
@@ -191,6 +200,7 @@ const I18N = {
     p1: '屋根を取り付ける前に、窓枠の裏側へ電球色のLEDを仕込みました。光源を見せずにテーブルの小さなカップだけを照らせます。',
     p2: '光の手前に薄い紙を挟み、影がやわらかくなる位置まで少しずつ動かしてみてください。',
     likes: n => `いいね ${n}`, slots: (left, cap) => `残り枠 ${left}/${cap}`,
+    noData: 'データなし',
     zeroHint: 'いいね・参加枠の記録はまだ 0 件です。最初のメモを残してみましょう。',
     emptyTitle: 'まだノートがありません', emptyBody: '新しい制作記録が公開されると、ここに表示されます。',
     errorTitle: '読み込みに失敗しました', errorBody: 'データを取得できませんでした。通信環境を確認して再試行してください。', retry: '再読み込み',
@@ -198,7 +208,7 @@ const I18N = {
     savedMsg: 'このプレビューに保存しました',
     shareTitle: 'Craftimeエディターへ引き継ぎ',
     shareDesc: '実送信を行わずに成功・キャンセル・失敗の表示を確認するシミュレーションです。',
-    shareCardMeta: (author, likes) => `${author} · いいね ${likes}`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: '成功をシミュレート', simCancel: 'キャンセル', simFail: '失敗をシミュレート',
     shareOk: 'Craftimeエディターへ渡しました。ユーザー確認後に公開されます。',
     shareCancelled: '投稿をキャンセルしました。送信は行われていません。',
@@ -210,6 +220,7 @@ const I18N = {
     p1: 'ก่อนติดตั้งหลังคา ฉันซ่อนหลอด LED แสงอุ่นไว้ด้านหลังกรอบหน้าต่าง ช่วยให้ถ้วยชาบนโต๊ะสว่างขึ้นโดยไม่เห็นตัวหลอดไฟ',
     p2: 'ลองสอดกระดาษบางไว้หน้าหลอดไฟแล้วค่อยๆ ขยับ จนเงาที่ตกกระทบนุ่มนวลลง',
     likes: n => `${n} ถูกใจ`, slots: (left, cap) => `เหลือสิทธิ์ ${left}/${cap}`,
+    noData: 'ยังไม่มีข้อมูล',
     zeroHint: 'ยังไม่มีการถูกใจหรือผู้สมัคร ลองเขียนบันทึกแรกของคุณได้เลย',
     emptyTitle: 'ยังไม่มีบันทึกงานฝีมือ', emptyBody: 'เมื่อเผยแพร่บันทึกใหม่ เนื้อหาจะแสดงที่นี่',
     errorTitle: 'โหลดข้อมูลไม่สำเร็จ', errorBody: 'ไม่สามารถดึงข้อมูลได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง', retry: 'ลองใหม่',
@@ -217,7 +228,7 @@ const I18N = {
     savedMsg: 'บันทึกไว้ในรอบแสดงตัวอย่างแล้ว',
     shareTitle: 'ส่งต่อให้หน้าสร้างโพสต์ Craftime',
     shareDesc: 'จำลองผลลัพธ์สำเร็จ ยกเลิก และล้มเหลวในเครื่องโดยไม่ส่งข้อมูลจริง',
-    shareCardMeta: (author, likes) => `${author} · ${likes} ถูกใจ`,
+    shareCardMeta: (author, likesText) => `${author} · ${likesText}`,
     simSuccess: 'จำลองสำเร็จ', simCancel: 'ยกเลิก', simFail: 'จำลองล้มเหลว',
     shareOk: 'ส่งไปยังหน้าสร้างโพสต์ Craftime เพื่อรอผู้ใช้ยืนยันแล้ว',
     shareCancelled: 'ยกเลิกการโพสต์แล้ว ยังไม่มีการส่งข้อมูล',
@@ -225,11 +236,11 @@ const I18N = {
   }
 };
 
-/* ========== 业务操作 ========== */
+/* ========== 业务操作（回调参数统一 snake_case） ========== */
 const BUSINESS_ACTIONS = {
-  saveNote: '点击「保存笔记」触发，传递 { articleId, noteText, lang }；成功显示已保存提示，失败保留用户输入并允许重试。',
-  publishSharePost: '点击「分享到 Craftime」触发，传递 { articleId, title, summary, likes, noteText, lang } 交由 Craftime 打开编辑器并由用户确认发布；取消不显示成功，失败保留输入并允许重试。',
-  reloadArticle: '加载失败态点击「重试」触发，传递 { articleId, lang } 重新拉取笔记数据；成功恢复正常视图，失败维持错误提示与重试按钮。'
+  save_note: '点击「保存笔记」触发，传递 { article_id, note_text, lang }；成功显示已保存提示，失败保留用户输入并允许重试。',
+  publish_share_post: '点击「分享到 Craftime」触发，传递 { article_id, title, summary, like_count, note_text, lang } 交由 Craftime 打开编辑器并由用户确认发布；取消不显示成功，失败保留输入并允许重试。',
+  reload_article: '加载失败态点击「重试」触发，传递 { article_id, lang } 重新拉取笔记数据；成功恢复正常视图，失败维持错误提示与重试按钮。'
 };
 
 CraftimeDemo({
@@ -256,6 +267,7 @@ CraftimeDemo({
         <div data-ct-material="menu" hidden><button type="button"></button><button type="button"></button><button type="button"></button></div>
       </header>
       <div class="meta"></div>
+      <div class="tag-list" hidden></div>
       <div class="state-panel" hidden><h2></h2><p></p><button type="button" class="secondary-btn" hidden></button></div>
       <article><h2></h2><p></p><p></p></article>
       <textarea rows="3"></textarea>
@@ -278,7 +290,7 @@ CraftimeDemo({
     </div>`
     const find = s => root.querySelector(s)
     const trigger = find('header button'), menu = find('[data-ct-material=menu]')
-    const meta = find('.meta'), panel = find('.state-panel'), article = find('article')
+    const meta = find('.meta'), tagList = find('.tag-list'), panel = find('.state-panel'), article = find('article')
     const note = find('textarea'), status = find('[role=status]')
     const shareBtn = find('[data-action=share]'), saveBtn = find('[data-action=save]')
     const modal = find('.modal-mask')
@@ -290,7 +302,8 @@ CraftimeDemo({
 
     function render() {
       const t = copy(), d = data()
-      const left = Math.max(0, d.slotCap - d.joined)
+      const likesText = d.like_count === null ? t.noData : t.likes(d.like_count)
+      const slotsText = d.joined_count === null ? t.noData : t.slots(Math.max(0, d.slot_cap - d.joined_count), d.slot_cap)
       find('h1').textContent = t.pageTitle
       trigger.textContent = t.textSize
       ;[...menu.children].forEach((b,i) => {
@@ -298,17 +311,24 @@ CraftimeDemo({
         b.setAttribute('aria-pressed', String(i === selected))
       })
       article.style.fontSize = [14,16,20][selected] + 'px'
-      meta.innerHTML = `<strong>${DEMO_CONFIG.authorNickname}</strong><span>${t.likes(d.likes)}</span><span>${t.slots(left, d.slotCap)}</span>`
-      meta.hidden = d.error || !d.hasContent
-      article.hidden = d.error || !d.hasContent
-      if (d.error) {
+      meta.innerHTML = `<strong>${DEMO_CONFIG.author_nickname}</strong><span>${likesText}</span><span>${slotsText}</span>`
+      meta.hidden = d.load_error || !d.has_content
+      tagList.replaceChildren(...(d.tags || []).map(label => {
+        const chip = document.createElement('span')
+        chip.className = 'tag-chip'
+        chip.textContent = label
+        return chip
+      }))
+      tagList.hidden = d.load_error || !d.has_content || !d.tags?.length
+      article.hidden = d.load_error || !d.has_content
+      if (d.load_error) {
         panel.hidden = false
         panel.querySelector('h2').textContent = t.errorTitle
         panel.querySelector('p').textContent = t.errorBody
         const retry = panel.querySelector('button')
         retry.hidden = false
         retry.textContent = t.retry
-      } else if (!d.hasContent) {
+      } else if (!d.has_content) {
         panel.hidden = false
         panel.querySelector('h2').textContent = t.emptyTitle
         panel.querySelector('p').textContent = t.emptyBody
@@ -317,7 +337,7 @@ CraftimeDemo({
         panel.hidden = true
         article.querySelector('h2').textContent = t.articleTitle
         article.querySelector('p').textContent = t.p1
-        article.querySelector('p + p').textContent = d.likes === 0 ? t.zeroHint : t.p2
+        article.querySelector('p + p').textContent = d.like_count === 0 ? t.zeroHint : t.p2
       }
       note.placeholder = t.placeholder
       note.setAttribute('aria-label', t.placeholder)
@@ -333,7 +353,7 @@ CraftimeDemo({
       modal.querySelector('p').textContent = t.shareDesc
       modal.querySelector('.modal-card strong').textContent = t.articleTitle
       modal.querySelector('.modal-card span').textContent =
-        t.shareCardMeta(DEMO_CONFIG.authorNickname, d.likes) + (note.value.trim() ? ' · ' + note.value.trim() : '')
+        t.shareCardMeta(DEMO_CONFIG.author_nickname, likesText) + (note.value.trim() ? ' · ' + note.value.trim() : '')
       modal.querySelector('[data-sim=ok]').textContent = t.simSuccess
       modal.querySelector('[data-sim=cancel]').textContent = t.simCancel
       modal.querySelector('[data-sim=fail]').textContent = t.simFail

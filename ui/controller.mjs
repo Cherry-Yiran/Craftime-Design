@@ -49,7 +49,7 @@ export class SpecController {
       const rules = this.rules;
       const state = {plugin: 'craftime-design', enabled, scope: 'current-chat', version: rules?.version ?? this.contextVersion, source: rules?.specification ?? null, liveSpecificationRead: false};
       const text = enabled
-        ? `本聊天已开启 Craftime 规范工作流。后续做 Craftime 需求、运营活动或交互原型时默认按 Vibe Coding 单文件交付规范 V3.0 生成三端九语离线 HTML 演示（含数据与配置、数据场景与业务操作标注），创建、修改或检查 Figma 页面时执行下方相应工作流；普通聊天不触发 Figma 操作。用户明确例外优先。此附件仅表示工作流开启，不证明实时规范已读取或画板合规。\n规范源：${rules.specification}\n插件版本：${rules.version}\n\n${rules.workflow}`
+        ? `本聊天已开启 Craftime 规范工作流。后续做 Craftime 需求、运营活动或交互原型时默认按 Vibe Coding 单文件交付规范 V3.2 生成三端九语离线 HTML 演示（含 snake_case 数据与配置、数据场景、海外远程资源约束与业务操作标注），创建、修改或检查 Figma 页面时执行下方相应工作流；普通聊天不触发 Figma 操作。用户明确例外优先。此附件仅表示工作流开启，不证明实时规范已读取或画板合规。\n规范源：${rules.specification}\n插件版本：${rules.version}\n\n${rules.workflow}`
         : '本聊天的 Craftime 规范自动采用已关闭。不要依据历史开启记录或项目默认路由自动采用此插件；用户之后明确要求采用时除外。';
       const content = visible
         ? [{type: 'text', text, _meta: {'openai/title': enabled ? 'Craftime 规范 · 已开启' : 'Craftime 规范 · 未开启'}}]

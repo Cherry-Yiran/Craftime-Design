@@ -99,11 +99,13 @@ try{
  assert.match(rules.structuredContent.workflow,/业务操作/);
  assert.match(rules.structuredContent.workflow,/\?lang=/);
  assert.match(rules.structuredContent.workflow,/海外/);
+ assert.match(rules.structuredContent.workflow,/snake_case/);
+ assert.match(rules.structuredContent.workflow,/Go/);
  const vibeDoc=await readFile(new URL('skills/craftime-figma-ui/references/vibe-coding-delivery.md',root),'utf8');
- for (const token of ['V3.0','数据与配置','业务操作','?lang=','`en`','`zh`','`nl`','`fr`','`de`','`es`','`it`','`ja`','`th`','远程资源优先选用海外来源','海外网络试播','交付前自检']) {
+ for (const token of ['V3.2','数据与配置','数据字段规范','snake_case','Go（Golang）','`null`','`0`','`[]`','`""`','业务操作','?lang=','`en`','`zh`','`nl`','`fr`','`de`','`es`','`it`','`ja`','`th`','远程资源优先选用海外来源','海外网络试播','交付前自检']) {
   assert.ok(vibeDoc.includes(token), `vibe-coding-delivery.md missing ${token}`);
  }
- checks.push('MCP exposes Vibe Coding V3.0 single-file delivery, 9 languages, centralized config, actions and overseas remote resources');
+ checks.push('MCP exposes Vibe Coding V3.2 single-file delivery, snake_case data fields, 9 languages, centralized config, actions and overseas remote resources');
  const report={status:'passed',version:manifest.version,checks,checkedAt:new Date().toISOString(),transport:'Actual local stdio MCP process',hostUI:'not tested; controller tests use simulated host context',stderr};
  if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));

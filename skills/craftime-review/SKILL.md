@@ -9,7 +9,7 @@ description: 检查 Craftime Figma 设计稿时，先显示规范启用状态，
 
 先读取并遵循 [规范使用反馈](../craftime-figma-ui/references/interaction.md)，显示“检查设计”启用提示。结束时展示带证据的检查状态，并提供查看使用情况与重新检查的入口。
 
-涉及需求演示、Vibe Coding 单文件交付、模拟器外壳或移动端材质时，按[Vibe Coding 单文件交付规范 V3.0](../craftime-figma-ui/references/vibe-coding-delivery.md)、[需求演示规范](../craftime-figma-ui/references/requirement-demo.md)与[手机预览规范](../craftime-figma-ui/references/mobile-preview.md)核对（单文件自包含、数据与配置集中管理及正常/零值/空/失败场景、九语 `?lang=` 默认 `en` 及泰/德/日排版、业务操作集中标注及成功/取消/失败区分、远程资源优先海外/全球加速且加载失败不阻塞浏览、预览控件不进分享图）。产品画板无需安装演示栏或硬件边框。
+涉及需求演示、Vibe Coding 单文件交付、模拟器外壳或移动端材质时，按[Vibe Coding 单文件交付规范 V3.2](../craftime-figma-ui/references/vibe-coding-delivery.md)、[需求演示规范](../craftime-figma-ui/references/requirement-demo.md)与[手机预览规范](../craftime-figma-ui/references/mobile-preview.md)核对（单文件自包含、数据与配置集中管理且字段统一 `snake_case` 对齐 Go 后端结构并区分 `null`/`0`/`[]`/`""` 与正常/零值/空/失败场景、九语 `?lang=` 默认 `en` 及泰/德/日排版、业务操作集中标注及成功/取消/失败区分、远程资源优先海外/全球加速且加载失败不阻塞浏览、预览控件不进分享图）。产品画板无需安装演示栏或硬件边框。
 
 先读 [基础设计规则](../craftime-figma-ui/SKILL.md)，再按本次平台、语言和目标画板执行检查。评审默认只读；用户要求修复时，仅修改其授权范围。
 

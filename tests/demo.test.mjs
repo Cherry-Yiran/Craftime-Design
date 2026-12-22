@@ -78,7 +78,7 @@ function shellContext() {
   return context;
 }
 
-test('default language catalog provides all 9 V3.0 languages, resolves ?lang= subtags and defaults to English', () => {
+test('default language catalog provides all 9 V3.2 languages, resolves ?lang= subtags and defaults to English', () => {
   const ctx = shellContext();
   const catalog = ctx.languageCatalog();
   assert.deepEqual(Array.from(catalog.list, l => l.code), ['en','zh','nl','fr','de','es','it','ja','th']);
@@ -111,7 +111,7 @@ test('scenario catalog validates unique ids and falls back to the first scenario
   assert.throws(() => ctx.scenarioCatalog([{id:'nolabel'}]), /label/);
 });
 
-test('example fragment ships V3.0 centralized config, actions, 4 scenarios and complete 9-language copy', () => {
+test('example fragment ships V3.2 snake_case config, actions, null/0/[]/"" coverage and complete 9-language copy', () => {
   const src = readFileSync(example,'utf8');
   assert.ok(src.includes('数据与配置'));
   assert.ok(src.includes('业务操作'));
@@ -120,8 +120,17 @@ test('example fragment ships V3.0 centralized config, actions, 4 scenarios and c
   ctx.CraftimeDemo = cfg => { ctx.config = cfg; };
   vm.runInContext(script + '; globalThis.__exported = {DEMO_CONFIG, I18N, BUSINESS_ACTIONS};', ctx);
   const {DEMO_CONFIG, I18N, BUSINESS_ACTIONS} = ctx.__exported;
+  const snakeCase = /^[a-z][a-z0-9_]*$/;
+  for (const key of Object.keys(DEMO_CONFIG)) assert.match(key, snakeCase, `Non-snake_case DEMO_CONFIG key: ${key}`);
+  for (const [scen, obj] of Object.entries(DEMO_CONFIG.scenarios)) {
+    for (const key of Object.keys(obj)) assert.match(key, snakeCase, `Non-snake_case scenario.${scen} key: ${key}`);
+  }
+  for (const key of Object.keys(BUSINESS_ACTIONS)) assert.match(key, snakeCase, `Non-snake_case BUSINESS_ACTIONS key: ${key}`);
   assert.deepEqual(Object.keys(DEMO_CONFIG.scenarios).sort(), ['empty','error','normal','zero']);
-  assert.equal(DEMO_CONFIG.formalShareUrl, '');
+  assert.equal(DEMO_CONFIG.formal_share_url, '');
+  assert.equal(DEMO_CONFIG.scenarios.zero.like_count, 0);
+  assert.deepEqual(Array.from(DEMO_CONFIG.scenarios.zero.tags), []);
+  assert.equal(DEMO_CONFIG.scenarios.empty.like_count, null);
   assert.ok(Object.keys(BUSINESS_ACTIONS).length >= 3);
   const langs = ['en','zh','nl','fr','de','es','it','ja','th'];
   assert.deepEqual(Object.keys(I18N), langs);
