@@ -2,7 +2,7 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端九语单文件交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.6.2**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端九语单文件交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.6.3**。
 
 [Vibe Coding 单文件交付 V3.2](skills/craftime-figma-ui/references/vibe-coding-delivery.md) · [页面设计与创新](skills/craftime-figma-ui/references/design-decisions.md#页面设计与创新) · [页面状态目录](skills/craftime-figma-ui/references/requirement-demo.md#页面状态) · [需求演示规范](skills/craftime-figma-ui/references/requirement-demo.md) · [手机外壳与液态玻璃](skills/craftime-figma-ui/references/mobile-preview.md) · [演示模板](skills/craftime-figma-ui/assets/demo-shell.html)
 
@@ -121,7 +121,7 @@ Claude 桌面版、Cowork及其他云端产品使用各自的技能/插件导入
 - 单行输入/选择框常规高48、圆角12；不将其高度直接套给多行文本域。
 - 移动端视觉尺寸与外层点击区域分开处理，触控热区至少44×44且不重叠。
 - Status筛选无填充；默认/展开描边 `#CECFD0`，Hover为 `#B6B7B8`，不添加Hover灰底。普通菜单Hover仍沿用已确认浅灰。
-- 不补回已取消的Pressed状态；具体业务状态按用户确认范围。
+- App 端（iOS / 安卓）去除 Web Hover 悬停效果（三端 Demo 中 `:hover` 严格限定于 `[data-platform="web"]`），保留触控按压反馈（如 `:active` 轻度缩放、透明度变化或瞬时按压高亮）；Figma 按钮规范组件不补回已取消的静态 Pressed 变体。
 - 预览展示既有品牌规格，不能据此宣称完成可访问性验收；品牌橙配小号白字的对比度仍有待确认项。
 
 ### 间距、形状与移动端
@@ -217,6 +217,6 @@ node tests/mcp-integration.mjs
 3. 分别在两个完整候选包中运行上方测试。从其中一端执行 `node scripts/check-spec-sync.mjs /path/to/other-package`。缺失、新增、内容不同或版本不符时先解决差异，禁止分别生成清单来掩盖不同。
 4. 发布后重新读取账号插件和 GitHub 提交，按相同清单逐项比对，并单独确认当前宿主返回的版本与工作流。比对失败时记录未同步的文件及发布状态。
 
-v0.6.2 通过 108 项单元测试和 22 项本地 stdio MCP 集成检查，覆盖 Vibe Coding V3.2 单文件九语交付、`snake_case` 字段规范、数据场景切换与海外远程资源约束、嵌套圆角、配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
+v0.6.3 通过 109 项单元测试和 23 项本地 stdio MCP 集成检查，覆盖 App 去 Web Hover 与保留按压反馈、Vibe Coding V3.2 单文件九语交付、`snake_case` 字段规范、数据场景切换与海外远程资源约束、嵌套圆角、配色与排版入口、规范一致性、图标、小橙闭口、按钮层级、选中态及跨宿主相对引用校验。各客户端的实际加载与 Figma 操作仍按使用环境复核。
 
 [第三方许可](assets/THIRD-PARTY-NOTICES.md) · 本仓库未新增开源许可证。

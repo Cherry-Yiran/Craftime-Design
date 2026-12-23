@@ -63,3 +63,21 @@
   }
 }
 @keyframes ct-open-menu { from {opacity:0;transform:translateY(-5px) scale(.91)} to {opacity:1;transform:none} }
+
+/* App platforms (iOS / Android): no Web hover; keep tactile press (:active) feedback. */
+:is([data-platform="ios"],[data-platform="android"]) :is([data-ct-material="control"],[data-ct-material="primary"],[data-ct-material="menu"] button) {
+  -webkit-tap-highlight-color:transparent;
+  transition:transform 110ms ease,opacity 110ms ease,background-color 110ms ease;
+}
+:is([data-platform="ios"],[data-platform="android"]) :is([data-ct-material="control"],[data-ct-material="primary"]):enabled:active {
+  transform:scale(.97);
+  opacity:.84;
+}
+:is([data-platform="ios"],[data-platform="android"]) [data-ct-material="menu"] button:enabled:active {
+  background:rgb(12 16 20 / .08);
+}
+@media (prefers-reduced-motion:reduce) {
+  :is([data-platform="ios"],[data-platform="android"]) :is([data-ct-material="control"],[data-ct-material="primary"]):enabled:active {
+    transform:none;
+  }
+}

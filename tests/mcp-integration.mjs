@@ -106,6 +106,11 @@ try{
   assert.ok(vibeDoc.includes(token), `vibe-coding-delivery.md missing ${token}`);
  }
  checks.push('MCP exposes Vibe Coding V3.2 single-file delivery, snake_case data fields, 9 languages, centralized config, actions and overseas remote resources');
+ assert.match(rules.structuredContent.workflow,/去除 Web 端 Hover/);
+ assert.match(rules.structuredContent.workflow,/按压反馈/);
+ const mobileDoc=await readFile(new URL('skills/craftime-figma-ui/references/mobile-preview.md',root),'utf8');
+ assert.ok(mobileDoc.includes('## 触控按压与禁用 Web Hover') && mobileDoc.includes('[data-platform="web"]') && mobileDoc.includes(':active'));
+ checks.push('MCP exposes App no-Web-hover and tactile press feedback rule');
  const report={status:'passed',version:manifest.version,checks,checkedAt:new Date().toISOString(),transport:'Actual local stdio MCP process',hostUI:'not tested; controller tests use simulated host context',stderr};
  if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report,null,2));

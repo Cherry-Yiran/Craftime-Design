@@ -150,3 +150,16 @@ test('shell template reads ?lang= and preserves language when switching scenario
   assert.ok(html.includes('id="preview-scenario"'));
   assert.ok(!html.includes('page.root.lang =') || html.match(/page\.root\.lang\s*=/g).length === 1);
 });
+
+test('App views disable Web :hover effects while retaining tactile :active press feedback', () => {
+  const material = readFileSync(new URL('assets/demo-material.css',base),'utf8');
+  assert.doesNotMatch(material, /:hover\b/, 'demo-material.css must not apply :hover rules');
+  assert.match(material, /\[data-platform="ios"\].*\[data-platform="android"\].*:active/s);
+  const exampleCss = readFileSync(example,'utf8').match(/<style>(.*?)<\/style>/s)[1];
+  const hoverLines = exampleCss.split('\n').filter(line => /:hover\b/.test(line));
+  assert.ok(hoverLines.length > 0, 'example should keep Web-scoped :hover rules');
+  for (const line of hoverLines) {
+    assert.match(line, /\[data-platform="web"\]/, `Unscoped :hover leaked to App: ${line}`);
+  }
+  assert.match(exampleCss, /\[data-platform="ios"\].*\[data-platform="android"\].*:active/s);
+});

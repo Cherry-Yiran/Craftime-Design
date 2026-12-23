@@ -9,11 +9,11 @@ description: 检查 Craftime Figma 设计稿时，先显示规范启用状态，
 
 先读取并遵循 [规范使用反馈](../craftime-figma-ui/references/interaction.md)，显示“检查设计”启用提示。结束时展示带证据的检查状态，并提供查看使用情况与重新检查的入口。
 
-涉及需求演示、Vibe Coding 单文件交付、模拟器外壳或移动端材质时，按[Vibe Coding 单文件交付规范 V3.2](../craftime-figma-ui/references/vibe-coding-delivery.md)、[需求演示规范](../craftime-figma-ui/references/requirement-demo.md)与[手机预览规范](../craftime-figma-ui/references/mobile-preview.md)核对（单文件自包含、数据与配置集中管理且字段统一 `snake_case` 对齐 Go 后端结构并区分 `null`/`0`/`[]`/`""` 与正常/零值/空/失败场景、九语 `?lang=` 默认 `en` 及泰/德/日排版、业务操作集中标注及成功/取消/失败区分、远程资源优先海外/全球加速且加载失败不阻塞浏览、预览控件不进分享图）。产品画板无需安装演示栏或硬件边框。
+涉及需求演示、Vibe Coding 单文件交付、模拟器外壳或移动端材质时，按[Vibe Coding 单文件交付规范 V3.2](../craftime-figma-ui/references/vibe-coding-delivery.md)、[需求演示规范](../craftime-figma-ui/references/requirement-demo.md)与[手机预览规范](../craftime-figma-ui/references/mobile-preview.md)核对（单文件自包含、数据与配置集中管理且字段统一 `snake_case` 对齐 Go 后端结构并区分 `null`/`0`/`[]`/`""` 与正常/零值/空/失败场景、九语 `?lang=` 默认 `en` 及泰/德/日排版、业务操作集中标注及成功/取消/失败区分、远程资源优先海外/全球加速且加载失败不阻塞浏览、App 端去除 Web Hover 悬停效果并保留触控按压反馈、预览控件不进分享图）。产品画板无需安装演示栏或硬件边框。
 
 先读 [基础设计规则](../craftime-figma-ui/SKILL.md)，再按本次平台、语言和目标画板执行检查。评审默认只读；用户要求修复时，仅修改其授权范围。
 
-- 配色占比、英文行宽用于视觉自检。依据已确认的组件和平台状态判断偏差。触屏操作不依赖 Hover，按钮不新增 Pressed。
+- 配色占比、英文行宽用于视觉自检。依据已确认的组件和平台状态判断偏差。App 端（iOS / 安卓）须去除 Web Hover 悬停效果并保留触控按压反馈（如 `:active` 缩放/透明度/高亮），若移动端仍透传 Web Hover 判为偏差；Figma 按钮组件不新增 Pressed 静态变体。
 - 嵌套表面先核对[嵌套圆角](../craftime-figma-ui/references/nested-corners.md)与[机器规则](../craftime-figma-ui/references/nested-corners.json)。按[读回契约](../craftime-figma-ui/references/readback-checks.md#嵌套圆角)提交 nestedCorners，逐角确认描边基准、两侧内缩和圆心偏移，复核截图。非连续轮廓按组件来源检查。未提交记录不算已查。
 - 有按钮和选择控件时先读取[组件选用](../craftime-figma-ui/references/component-usage.md)与[机器规则](../craftime-figma-ui/references/component-usage.json)。按实际结果区分提交、暂选、追加、查看。分开核对页面、弹窗、浮层的同组主操作数量和次按钮背景。区分普通菜单、独立选择标记及发帖特例。按[读回契约](../craftime-figma-ui/references/readback-checks.md#组件使用)提交 componentUsage，说明适用范围与依据。未声明记录不算已查。没有来源的例外或不支持的组合标待验证。
 

@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.6.3 · 2026-12-23
+
+- 新增 App 端交互态规则：App 端（iOS / 安卓）彻底去除 Web 端 Hover 悬停效果（三端 Demo 中所有 `:hover` 必须严格限定在 `[data-platform="web"]`，防止模拟器或真机误触发悬停变色、上浮、显隐或粘滞态），同时保留触控按压反馈（如 `:active` 轻度缩放、透明度变化、瞬时高亮或安卓水波纹，松手即恢复；Figma 按钮组件库仍不新增独立 Pressed 静态变体）。
+- 同步升级 `demo-material.css` 与 `demo-example.inc.html` 落地 Web Hover 隔离与 App `:active` 按压反馈，在 `tests/demo.test.mjs` 与 `tests/mcp-integration.mjs` 补充自动化校验。
+
 ## 0.6.2 · 2026-12-22
 
 - 同步《Craftime Vibe Coding 单文件交付规范》至 **V3.2**，在第 1 节新增「数据字段规范」并在第 5 节「交付前自检」补齐对应清单项：业务数据、示例数据（Mock）、配置及回调参数统一使用 `snake_case`；已有接口严格遵循 Go（Golang）后端数据结构，暂无接口先用 Mock 约定；明确区分 `null`（暂无数据）、`0`（数值为零）、`[]`（空列表）与 `""`（空字符串）。

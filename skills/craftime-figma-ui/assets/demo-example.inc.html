@@ -22,11 +22,11 @@
 .reader .status-msg { font-size:13px; color:#3D4043; min-height:20px }
 .reader .status-msg[data-tone="error"] { color:#FF2442 }
 .reader .secondary-btn { min-height:40px; border-radius:20px; border:0; background:#F6F6F6; color:#0C1014 }
-.reader .secondary-btn:hover { background:#EBEBEB }
+[data-platform="web"] .reader .secondary-btn:hover { background:#EBEBEB }
 .reader [data-ct-material=menu] { position:absolute; top:48px; right:0; width:188px; z-index:4; transform-origin:90% 0 }
 .reader [data-ct-material=menu] button { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; border:0; background:none; color:inherit; border-radius:18px }
 .reader [aria-pressed=true]::after { content:"✓" }
-.reader [data-ct-material=menu] button:hover { background:#0c10140d }
+[data-platform="web"] .reader [data-ct-material=menu] button:hover { background:#0c10140d }
 .reader .modal-mask { position:sticky; bottom:0; margin-top:16px; padding:16px; border-radius:20px; background:#F6F6F6; border:1px solid #F2F2F2 }
 .reader .modal-mask h3 { margin:0 0 6px; font-size:15px; line-height:1.45 }
 .reader .modal-mask p { margin:0 0 12px; font-size:13px; color:#6B6E70 }
@@ -35,6 +35,23 @@
 .reader .modal-actions { display:flex; flex-wrap:wrap; gap:8px }
 .reader .modal-actions button { min-height:36px; border-radius:18px; border:1px solid #CECFD0; background:#FFFFFF; color:#0C1014; font-size:12.5px }
 .reader .modal-actions button.primary-sim { border-color:transparent; background:#FF6C00; color:#FFFFFF }
+[data-platform="web"] .reader .modal-actions button:hover { background:#F6F6F6 }
+[data-platform="web"] .reader .modal-actions button.primary-sim:hover { background:#FF6C00; opacity:.92 }
+:is([data-platform="ios"],[data-platform="android"]) .reader :is(.secondary-btn,.modal-actions button) {
+  -webkit-tap-highlight-color:transparent;
+  transition:transform 110ms ease,opacity 110ms ease,background-color 110ms ease;
+}
+:is([data-platform="ios"],[data-platform="android"]) .reader .secondary-btn:active {
+  transform:scale(.97);
+  background:#EBEBEB;
+}
+:is([data-platform="ios"],[data-platform="android"]) .reader .modal-actions button:active {
+  transform:scale(.97);
+  opacity:.82;
+}
+@media (prefers-reduced-motion:reduce) {
+  :is([data-platform="ios"],[data-platform="android"]) .reader :is(.secondary-btn,.modal-actions button):active { transform:none }
+}
 [data-platform]:not([data-platform=ios]) .reader :is([data-ct-material=control],[data-ct-material=menu]) { border:1px solid #CECFD0 }
 </style>
 <script>
