@@ -11,6 +11,8 @@ description: 检查 Craftime Figma 设计稿时，先显示规范启用状态，
 
 涉及需求演示、Vibe Coding 单文件交付、模拟器外壳或移动端材质时，按[Vibe Coding 单文件交付规范 V3.2](../craftime-figma-ui/references/vibe-coding-delivery.md)、[需求演示规范](../craftime-figma-ui/references/requirement-demo.md)与[手机预览规范](../craftime-figma-ui/references/mobile-preview.md)核对（单文件自包含、数据与配置集中管理且字段统一 `snake_case` 对齐 Go 后端结构并区分 `null`/`0`/`[]`/`""` 与正常/零值/空/失败场景、九语 `?lang=` 默认 `en` 及泰/德/日排版、业务操作集中标注及成功/取消/失败区分、远程资源优先海外/全球加速且加载失败不阻塞浏览、App 端去除 Web Hover 悬停效果并保留触控按压反馈、预览控件不进分享图）。产品画板无需安装演示栏或硬件边框。
 
+仅在评审涉及 Web 需求实现或线上对照时，按[线上定位与需求分析](../craftime-figma-ui/references/web-discovery.md)核对所用页面、保留区、业务假设与证据。仅检查指定画板时保持原范围，不自动查 BI 或浏览线上。
+
 先读 [基础设计规则](../craftime-figma-ui/SKILL.md)，再按本次平台、语言和目标画板执行检查。评审默认只读；用户要求修复时，仅修改其授权范围。
 
 - 配色占比、英文行宽用于视觉自检。依据已确认的组件和平台状态判断偏差。App 端（iOS / 安卓）须去除 Web Hover 悬停效果并保留触控按压反馈（如 `:active` 缩放/透明度/高亮），若移动端仍透传 Web Hover 判为偏差；Figma 按钮组件不新增 Pressed 静态变体。

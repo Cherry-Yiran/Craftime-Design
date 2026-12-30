@@ -2,7 +2,9 @@
 
 **用于 AI 设计工作流的 Craftime 规范技能集。**
 
-将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端九语单文件交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.6.3**。
+将设计规则、Figma 来源和检查方法整合为可复用的 Agent Skills，用于页面设计、三端九语单文件交互演示、样式优化、设计评审和定稿同步。当前版本 **v0.7.0**。
+
+Web 页面设计先按[线上页面索引](skills/craftime-figma-ui/references/web-pages.md)定位，再做[现状核对与需求分析](skills/craftime-figma-ui/references/web-discovery.md)。例如「优化工坊已完成日志」，无需提供网址。先核实实际入口与选中状态，再按轻量、标准、深度决定调研范围。浏览器和 BI 查询使用宿主已授权能力，插件不新增连接，未核实项明确说明。
 
 [Vibe Coding 单文件交付 V3.2](skills/craftime-figma-ui/references/vibe-coding-delivery.md) · [页面设计与创新](skills/craftime-figma-ui/references/design-decisions.md#页面设计与创新) · [页面状态目录](skills/craftime-figma-ui/references/requirement-demo.md#页面状态) · [需求演示规范](skills/craftime-figma-ui/references/requirement-demo.md) · [手机外壳与液态玻璃](skills/craftime-figma-ui/references/mobile-preview.md) · [演示模板](skills/craftime-figma-ui/assets/demo-shell.html)
 

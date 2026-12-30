@@ -42,6 +42,10 @@ try{
  }
  assert.ok(decisions.includes('## 页面设计与创新'));
  checks.push('design, panel, demo and review share the same layout discretion and historical reference guidance');
+ for (const workflow of [rules.structuredContent.workflow, open.structuredContent.workflow]) {
+   for (const term of ['references/web-discovery.md','references/web-pages.md','轻量、标准、深度','只读查询','缺失不记为零','不扩大 Figma']) assert.ok(workflow.includes(term), term);
+ }
+ checks.push('MCP design and panel expose Web discovery, risk tiers and read-only evidence boundaries');
  const resources=await request('resources/list');assert.equal(resources.resources[0].uri,'ui://craftime-design/specification');
  const resource=await request('resources/read',{uri:'ui://craftime-design/specification'});const html=resource.contents[0].text;assert.ok(html.includes(`const CLIENT_VERSION = "${manifest.version}"`));assert.ok(html.includes('state.rules.version'));assert.ok(!html.includes('v0.3.0'));assert.ok(html.includes('版本未确认'));assert.equal(resource.contents[0].mimeType,'text/html;profile=mcp-app');checks.push('MCP panel resource, generated client version, dynamic display');
  const empty=await request('tools/call',{name:'craftime_check_design',arguments:{readback:{}}});assert.equal(empty.structuredContent.status,'待验证');assert.equal(empty.structuredContent.checkedRecords,0);assert.ok(empty.structuredContent.pending.length);checks.push('missing evidence cannot pass via MCP');
